@@ -1,5 +1,30 @@
 [
   {
+    "version": "v2.6.3",
+    "date": "2026-11-28",
+    "changes": [
+      "Price notifications now use one threshold, Minimum change in percent, and the super-sale limit for the rest of the collection moved to Settings → Notifications.",
+      "The Wishlist highlights how much each deal saves in your style's accent color, Classic drops green for its own golds, and the per-row watch bell is gone.",
+      "The price chart's hover popup now shows the cheapest store first, highlighted in your style's accent colour.",
+      "Price Drops no longer has the Changed and Restocked tabs; their items show under Down, Up, Out of stock or All.",
+      "Price checks now go to new links and knives never searched in Other stores first, then to the knives that waited longest, so no knife goes days without a check.",
+      "An open knife on Price Drops now shows a divider and a tinted header above its details, so it's clearer how to collapse it.",
+      "Price checks now run at every store at the same time, each at its own pace and spread evenly over the day, and Price Drops shows when due knives will be checked and which stores are too slow to keep up.",
+      "Price checks now pause a store whose pages suddenly load without prices, respect each store's robots.txt crawl delay, and show each store's last 24 hours in Settings → Prices.",
+      "When AI doubts a store link, the Inbox and the knife's price panel now show your knife next to the store page, and you can answer Same knife, Different knife or My details are wrong.",
+      "Problem store pages in the Inbox now come with a suggested fix and buttons to search other stores or retry with fresh cookies, and the AI supervisor no longer points to a Solve button that Docker doesn't have.",
+      "Price Drops rows show each knife's best in-stock price on every tab, and out-of-stock prices are greyed and marked.",
+      "The Up tab on Price Drops now also lists knives currently selling above their regular price, not only ones whose price just rose.",
+      "The Out of stock tab on Price Drops lists only knives no store sells, not knives that are sold out at just one store.",
+      "Price Drops charts line up in every row again, and status and discount tags have their own columns.",
+      "The Price Drops Up tab no longer lists knives you can buy at their regular price, and each knife now shows as one row.",
+      "Price Drops' Out of stock tab no longer lists a knife that another variant's store still sells.",
+      "Recently checked on Price Drops shows the last 30 knives checked, each with the time it was last checked.",
+      "Price checks no longer stall when the AI supervisor watches knives closely: watched knives take turns with the regular round, and at most 5 are watched at once.",
+      "Photos from stores behind bot protection now save when adding from a link in the Docker and web app, and you are told if some photos could not be downloaded."
+    ]
+  },
+  {
     "version": "v2.6.2",
     "date": "2026-11-27",
     "changes": [
