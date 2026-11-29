@@ -2,6 +2,11 @@
   {
     "version": "v2.6.4",
     "date": "2026-11-29",
+    "notice": {
+      "title": "Important for Windows users",
+      "body": "If BladeVault won't start after a recent update, the in-app updater can't fix it. Download the latest installer and run it over your current installation. Your collection data stays in place.",
+      "linkLabel": "Download for Windows"
+    },
     "changes": [
       "The expanded Price drops panel no longer shows the \"Open knife page\" link.",
       "Wishlist rows show a wider price chart with day marks, and the remove and price buttons now sit next to the knife name.",

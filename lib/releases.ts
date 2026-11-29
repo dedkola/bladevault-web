@@ -7,15 +7,25 @@ import releaseData from "@/data/releases.json"
 // Add `announcement` (homepage bar) and `highlights` (hero chips, at most
 // three) by hand to a release worth featuring. Patch releases without them
 // leave the last featured release on the homepage.
+//
+// Add `notice` by hand for an important message to Windows users; it shows
+// above the changes with a link to the latest Windows installer.
 export type ReleaseAnnouncement = {
   title: string
   body: string
+}
+
+export type ReleaseNotice = {
+  title: string
+  body: string
+  linkLabel: string
 }
 
 export type Release = {
   version: string
   date: string
   changes: string[]
+  notice?: ReleaseNotice
   major?: boolean
   milestone?: boolean
   announcement?: ReleaseAnnouncement
