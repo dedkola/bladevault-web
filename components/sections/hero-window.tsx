@@ -542,8 +542,8 @@ function DropsScene() {
 
       <p className={cn(styles.superSale, styles.reveal)} style={delay(2200)}>
         <BellRing aria-hidden="true" />
-        Rest of the collection checked in free time &middot; alerts only at 50%
-        below regular
+        Rest of the collection checked at most once a day &middot; alerts only
+        at 50% below regular or target
       </p>
     </div>
   )

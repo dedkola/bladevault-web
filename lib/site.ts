@@ -142,7 +142,7 @@ export const siteConfig = {
     "Saved Smart Collections with live result counts",
     "Grouped model families with distinct variant records",
     "Care reminders for sharpening, cleaning, and lubrication with an Inbox and a Maintenance page",
-    "Price Drops monitoring for the Wishlist, selected knives, or the whole collection, with restocks, price history, alert rules, super-sale alerts for the rest of the collection, and an optional AI supervisor",
+    "Price Drops monitoring for the Wishlist only (default), everything with the Wishlist first, or selected knives, with restocks, price history, alert rules, super-sale alerts for the rest of the collection, and an optional AI supervisor",
     "Market prices in the collection, with filtering and price history",
     "100 achievement badges in four tiers, with collector ranks and a trophy case on Insights",
     "History timeline with photos, milestones, and a Year in review",

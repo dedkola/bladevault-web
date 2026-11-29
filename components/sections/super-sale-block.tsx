@@ -11,10 +11,10 @@ import { KnifePhoto, type KnifePhotoId } from "./knife-photo"
 import styles from "./super-sale.module.css"
 import wishlist from "./homepage-wishlist.module.css"
 
-// Settings → Price monitoring → "Check the rest of the collection in free
-// time" (v2.6.0). Knives outside the Wishlist notify only when a price falls
-// at least the super-sale line below regular, or reaches the knife's own
-// target. Figures describe an example collection, not live data.
+// Settings → Price monitoring → What to monitor → "Everything, Wishlist
+// first". Knives outside the Wishlist notify only when a price falls at least
+// the super-sale line below regular, or reaches the knife's own target.
+// Figures describe an example collection, not live data.
 
 const MIN = 20
 const MAX = 90
@@ -69,7 +69,7 @@ const knives: Knife[] = [
   },
 ]
 
-// One round of What to monitor, then the collection pass between rounds.
+// One store: Wishlist links first, the collection when none of them is due.
 const timeline = [
   { kind: "round", label: "Wishlist" },
   { kind: "pass", label: "Collection" },
@@ -116,18 +116,16 @@ export function SuperSaleBlock() {
     <section className={styles.block} aria-labelledby="super-sale-title">
       <div className={styles.copy}>
         <p className={wishlist.eyebrow}>New in 2.6 &middot; Price Drops</p>
-        <h3 id="super-sale-title">
-          The rest of your collection, checked in free time.
-        </h3>
+        <h3 id="super-sale-title">Everything monitored, Wishlist first.</h3>
         <p className={styles.intro}>
-          Wishlist rounds keep their schedule and always go first. Between them,
-          BladeVault checks the rest of your collection knife by knife, at most
-          once a day, and stays quiet unless it finds a super sale.
+          Choose “Everything, Wishlist first” and the Wishlist leads at each
+          store. The rest of your collection is checked after it, at most once a
+          day, and notifies you only about a super sale or a target price.
         </p>
 
         <ol
           className={styles.timeline}
-          aria-label="Wishlist rounds, with the rest of the collection checked between them"
+          aria-label="At each store, Wishlist checks first and the rest of the collection after them"
         >
           {timeline.map((part, index) => (
             <li key={index} data-kind={part.kind}>
@@ -136,19 +134,22 @@ export function SuperSaleBlock() {
           ))}
         </ol>
         <p className={styles.passNote}>
-          <b>Collection: 40 of 312</b> &middot; waits for the round, then picks
-          up where it stopped
+          <b>Collection: 40 of 312 checked today</b> &middot; waits while a
+          store has Wishlist checks due
         </p>
 
         <ul className={styles.facts}>
-          <li>Off by default: Settings &rarr; Price monitoring</li>
-          <li>Other stores look for these knives too</li>
+          <li>Settings &rarr; Price monitoring &rarr; What to monitor</li>
+          <li>Wishlist only (default)</li>
+          <li>Everything, Wishlist first</li>
+          <li>Selected knives</li>
+          <li>Other stores look for the rest too</li>
           <li>Prices and charts still land on Price Drops</li>
         </ul>
 
         <div className={styles.links}>
           <Link
-            href="/docs/guides/price-drops#wishlist-first-the-rest-of-the-collection-in-free-time"
+            href="/docs/guides/price-drops#wishlist-first-the-rest-of-the-collection-once-a-day"
             className={wishlist.bestLink}
           >
             Read the guide
