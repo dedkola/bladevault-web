@@ -1,5 +1,14 @@
 [
   {
+    "version": "v2.6.5",
+    "date": "2026-11-29",
+    "changes": [
+      "Price Drops rows now match the Wishlist: the cheapest stores with links, actions beside the knife name, and a wider price chart.",
+      "Choose what Price Drops monitors with one setting: Wishlist only, Everything with the Wishlist first, or Selected knives; if you monitored the whole collection, knives outside the Wishlist are now checked at most once a day and notify only about a super sale or target price.",
+      "Other stores now also searches by model number alone, so it finds knives a store lists under a different spelling."
+    ]
+  },
+  {
     "version": "v2.6.4",
     "date": "2026-11-29",
     "notice": {
