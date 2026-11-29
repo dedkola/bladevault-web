@@ -1,5 +1,16 @@
 [
   {
+    "version": "v2.6.4",
+    "date": "2026-11-29",
+    "changes": [
+      "The expanded Price drops panel no longer shows the \"Open knife page\" link.",
+      "Wishlist rows show a wider price chart with day marks, and the remove and price buttons now sit next to the knife name.",
+      "Care history now highlights today and shows on each row how long since a knife was last cared for.",
+      "Other stores can now look for your knives at White Mountain Knives; turn it on in Settings → Price monitoring.",
+      "Fixes BladeVault failing to start on Windows with a timeout error, and if it ever can't start, the error now says why and points to a log file."
+    ]
+  },
+  {
     "version": "v2.6.3",
     "date": "2026-11-28",
     "changes": [
