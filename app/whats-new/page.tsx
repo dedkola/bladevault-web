@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Download, TriangleAlert } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -6,6 +7,7 @@ import { ScreenshotLightbox } from "@/components/screenshot-lightbox"
 import { ReleaseContents } from "@/components/site/release-contents"
 import { releaseAnchor } from "@/lib/navigation"
 import { latestRelease, releases } from "@/lib/releases"
+import { siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 export const dynamic = "force-static"
@@ -124,6 +126,35 @@ export default function WhatsNewPage() {
                         {release.date}
                       </time>
                     </div>
+                    {release.notice && (
+                      <div
+                        role="note"
+                        aria-label={release.notice.title}
+                        className="mt-4 flex flex-col gap-4 rounded-lg border border-[var(--bladevault-gold)]/60 bg-[var(--bladevault-gold)]/10 p-4 sm:flex-row sm:items-center"
+                      >
+                        <div className="flex min-w-0 flex-1 gap-3">
+                          <TriangleAlert
+                            className="mt-0.5 size-5 shrink-0 text-[var(--bladevault-title)]"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <p className="text-sm font-semibold text-foreground">
+                              {release.notice.title}
+                            </p>
+                            <p className="mt-1 text-sm leading-6 text-foreground/85">
+                              {release.notice.body}
+                            </p>
+                          </div>
+                        </div>
+                        <a
+                          href={siteConfig.windowsDownloadUrl}
+                          className="vault-action shrink-0"
+                        >
+                          <Download className="size-4" aria-hidden="true" />
+                          {release.notice.linkLabel}
+                        </a>
+                      </div>
+                    )}
                     <ul
                       className={cn(
                         "mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground marker:text-[var(--bladevault-gold)]",

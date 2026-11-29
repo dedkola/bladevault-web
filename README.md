@@ -111,6 +111,8 @@ node scripts/sync-releases.mjs --dry-run    # show what would change
 
 To feature a release on the homepage, add `announcement` (title and body for the bar) and `highlights` (at most three hero chips) to its entry by hand. Patch releases without them leave the last featured release on the homepage.
 
+To show an important message to Windows users above a release's changes, add `notice` (title, body, and linkLabel) to its entry by hand. Its button downloads the latest Windows installer.
+
 ## Deployment
 
 The build is a static export in `out/`, served by an assets-only Cloudflare Worker (`wrangler.jsonc`) on `bladevault.pro` and `www.bladevault.pro`. The `postbuild` step, `scripts/cloudflare-routing.mjs`, writes `out/_redirects` for legacy docs paths and `out/_headers` for cache rules. `next/image` resizes through Cloudflare Image Transformations with a custom loader (`lib/cloudflare-image-loader.ts`).
