@@ -1,5 +1,17 @@
 [
   {
+    "version": "v2.6.6",
+    "date": "2026-12-01",
+    "changes": [
+      "The price chart popup shows only the knife's own stores, so long variant names no longer cover the chart.",
+      "Compare shows the whole knife photo instead of cropping square and tall ones.",
+      "In dark styles, Studio's Knife of the day now uses the same photo background as the tiles below it.",
+      "The selected Compare rows and icons in the sidebar are readable again.",
+      "Knife photos in Price Drops rows are no longer cut off.",
+      "Migrate backup and restore to tar 8."
+    ]
+  },
+  {
     "version": "v2.6.5",
     "date": "2026-11-29",
     "changes": [
