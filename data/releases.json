@@ -1,5 +1,12 @@
 [
   {
+    "version": "v2.6.7",
+    "date": "2026-12-02",
+    "changes": [
+      "Fix BladeVault failing to start on Windows for users with longer user names."
+    ]
+  },
+  {
     "version": "v2.6.6",
     "date": "2026-12-01",
     "changes": [
