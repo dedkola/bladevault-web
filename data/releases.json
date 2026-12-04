@@ -1,5 +1,14 @@
 [
   {
+    "version": "v2.6.9",
+    "date": "2026-12-04",
+    "changes": [
+      "The knife page has clearer folder-style tabs and a new History tab with the knife's changes, care and notes.",
+      "Claude Code: add Context7 MCP, QA/PR skills and review subagents.",
+      "BladeVault no longer includes Sentry error reporting: the \"Help improve BladeVault?\" prompt and the error reporting settings are gone, and nothing is sent to Sentry."
+    ]
+  },
+  {
     "version": "v2.6.8",
     "date": "2026-12-02",
     "changes": [
