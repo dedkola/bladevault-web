@@ -144,6 +144,7 @@ export const features: readonly Feature[] = [
       { value: "1 click", label: "To Market or Price Drops" },
       { value: "Start page", label: "Open BladeVault on the Wishlist" },
     ],
+    docsHref: "/docs/guides/wishlist",
   },
   {
     slug: "price-drops",
@@ -227,7 +228,7 @@ export const features: readonly Feature[] = [
       { value: "72 h", label: "Longest close watch" },
       { value: "30", label: "Short notes it remembers" },
     ],
-    docsHref: "/docs/guides/price-drops#let-ai-supervise-monitoring",
+    docsHref: "/docs/guides/ai-setup#let-ai-supervise-price-monitoring",
   },
   {
     slug: "inbox",
@@ -273,7 +274,7 @@ export const features: readonly Feature[] = [
       { value: "Target", label: "Notify at your price" },
       { value: "Desktop", label: "Optional system notifications" },
     ],
-    docsHref: "/docs/guides/price-drops#get-notified-in-the-inbox",
+    docsHref: "/docs/guides/inbox-and-notifications",
   },
   {
     slug: "maintenance",
