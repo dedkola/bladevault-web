@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, BellRing, CloudCheck } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { FeatureRail } from "@/components/features/feature-rail"
 import { releaseAnchor } from "@/lib/navigation"
@@ -7,6 +7,7 @@ import { featuredRelease, shortVersion } from "@/lib/releases"
 import { siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
+import { HeroChips } from "./hero-chips"
 import { HeroDownload } from "./hero-download"
 import { HeroShotFrame } from "./hero-shot-frame"
 import { heroShots } from "./hero-shots"
@@ -20,11 +21,13 @@ const featuredHref = featuredRelease
 // Hero chips come from the featured release in data/releases.json.
 const newsLinks = (featuredRelease?.highlights ?? []).slice(0, 3)
 
-// Wishlist fills the big bento cell; the other four share a 2x2 grid. Below
-// 901px the bento is two columns, with Wishlist across both.
+// Wishlist fills the big bento cell; the other four share a 2x2 grid. From
+// 1400px the banners take a lane on each side, so the screens are narrower.
+// Below 901px the bento is two columns, with Wishlist across both.
 const shotSizes = {
-  big: "(min-width: 1440px) 700px, (min-width: 901px) 50vw, 100vw",
-  small: "(min-width: 1440px) 340px, (min-width: 901px) 25vw, 50vw",
+  big: "(min-width: 1600px) 600px, (min-width: 1400px) 36vw, (min-width: 901px) 50vw, 100vw",
+  small:
+    "(min-width: 1600px) 290px, (min-width: 1400px) 18vw, (min-width: 901px) 25vw, 50vw",
 }
 
 export function HomepageHero() {
@@ -77,52 +80,20 @@ export function HomepageHero() {
           </div>
         </div>
 
-        <div className={hero.bento} aria-label="BladeVault screens">
-          {heroShots.map((shot, i) => (
-            <HeroShotFrame
-              key={shot.id}
-              shot={shot}
-              eager={i === 0}
-              sizes={i === 0 ? shotSizes.big : shotSizes.small}
-              className={hero.bentoTile}
-              style={{ animationDelay: `${120 + i * 90}ms` }}
-            />
-          ))}
+        <div className={hero.stage}>
+          <HeroChips />
 
-          <div className={hero.chips} aria-label="What BladeVault is watching">
-            <a
-              href="#feature-price-drops"
-              className={`${hero.chip} ${hero.chipSale} ${hero.toneInbox}`}
-            >
-              <span className={hero.chipIcon} aria-hidden="true">
-                <BellRing />
-              </span>
-              <span className={hero.chipText}>
-                <small>
-                  <span className={hero.live} aria-hidden="true" />
-                  Inbox &middot; Super sale
-                </small>
-                <strong>
-                  Benchmade Bugout
-                  <span className={hero.pct}>55% below regular</span>
-                </strong>
-                <span>Found while checking the rest of the collection</span>
-              </span>
-            </a>
-
-            <Link
-              href="/#backup"
-              className={`${hero.chip} ${hero.chipDrive} ${hero.toneDrive}`}
-            >
-              <span className={hero.chipIcon} aria-hidden="true">
-                <CloudCheck />
-              </span>
-              <span className={hero.chipText}>
-                <small>Backed up</small>
-                <strong>Google Drive</strong>
-                <span>Chats and records included</span>
-              </span>
-            </Link>
+          <div className={hero.bento} aria-label="BladeVault screens">
+            {heroShots.map((shot, i) => (
+              <HeroShotFrame
+                key={shot.id}
+                shot={shot}
+                eager={i === 0}
+                sizes={i === 0 ? shotSizes.big : shotSizes.small}
+                className={hero.bentoTile}
+                style={{ animationDelay: `${120 + i * 90}ms` }}
+              />
+            ))}
           </div>
         </div>
       </section>
