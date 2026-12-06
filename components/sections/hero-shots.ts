@@ -11,8 +11,15 @@ import {
 // Dec 6, 2026. `crop` is the content area without the app sidebar, `full` is
 // the whole window for the lightbox.
 
-export const CROP_SIZE = { width: 2392, height: 1496 } as const
-export const FULL_SIZE = { width: 2880, height: 1800 } as const
+export type ShotSize = { width: number; height: number }
+
+export const CROP_SIZE: ShotSize = { width: 2392, height: 1496 }
+export const FULL_SIZE: ShotSize = { width: 2880, height: 1800 }
+
+// The Wishlist tile is a little narrower than 16:10, so its crop runs to the
+// bottom of the window. That way it fits by width and never loses the right
+// edge.
+const WISHLIST_CROP_SIZE: ShotSize = { width: 2392, height: 1684 }
 
 export type HeroShotId =
   "wishlist" | "price-drops" | "insights" | "collection" | "studio"
@@ -23,6 +30,8 @@ export type HeroShot = {
   caption: string
   icon: LucideIcon
   crop: string
+  /** Pixel size of `crop`. Defaults to CROP_SIZE. */
+  cropSize?: ShotSize
   full: string
   alt: string
 }
@@ -34,6 +43,7 @@ export const heroShots: HeroShot[] = [
     caption: "Best deals across 48 knives",
     icon: Heart,
     crop: "/screenshots/hero/wishlist-crop.webp",
+    cropSize: WISHLIST_CROP_SIZE,
     full: "/screenshots/hero/wishlist.webp",
     alt: "BladeVault Wishlist: $254.61 off across 7 of 48 knives, the three best deals with sale badges, and the per-store price chart for the Native Chief Lightweight",
   },

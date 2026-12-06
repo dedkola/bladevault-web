@@ -26,6 +26,7 @@ export function HeroShotFrame({
   style?: CSSProperties
 }) {
   const Icon = shot.icon
+  const cropSize = shot.cropSize ?? CROP_SIZE
   return (
     <figure
       className={cn(hero.frame, className)}
@@ -53,8 +54,8 @@ export function HeroShotFrame({
         <Image
           src={shot.crop}
           alt={shot.alt}
-          width={CROP_SIZE.width}
-          height={CROP_SIZE.height}
+          width={cropSize.width}
+          height={cropSize.height}
           sizes={sizes}
           quality={90}
           loading={eager ? "eager" : "lazy"}
