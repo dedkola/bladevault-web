@@ -6,7 +6,7 @@ import { DevicesPanel } from "./homepage-devices"
 import base from "./homepage-v3.module.css"
 import { SectionTabs } from "./section-tabs"
 
-// Devices, Google Drive backup and App lock in one section. Tab ids keep the
+// Devices, cloud backup and App lock in one section. Tab ids keep the
 // old #devices and #backup anchors working.
 
 export function HomepageEverywhere() {
@@ -23,7 +23,7 @@ export function HomepageEverywhere() {
         <p className={base.sectionIntro}>
           Use the desktop app on Mac, Windows or Linux, or self-host it and open
           the same vault on iPad and iPhone. Back it up to your own Google Drive
-          and lock it when you step away.
+          or Dropbox and lock it when you step away.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ export function HomepageEverywhere() {
           },
           {
             id: "backup",
-            label: "Google Drive backup",
+            label: "Drive & Dropbox backup",
             icon: <CloudUpload aria-hidden="true" />,
             content: <BackupPanel />,
           },

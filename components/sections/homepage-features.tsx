@@ -73,11 +73,11 @@ const features = [
   {
     icon: Database,
     title: "Local-first, backed up",
-    body: "SQLite and images in one folder. Create a portable ZIP backup or keep an automatic copy in your own Google Drive, both from one Backup & Restore tab.",
+    body: "SQLite and images in one folder. Create a portable ZIP backup or keep an automatic copy in your own Google Drive or Dropbox, all from one Backup & Restore tab.",
     points: [
       "No account, works offline",
       "Complete local ZIP restore",
-      "Automatic Google Drive backup",
+      "Automatic Google Drive or Dropbox backup",
     ],
   },
 ] as const
@@ -97,7 +97,7 @@ const alsoIncluded = [
   "Start page",
   "What's new after updates",
   "Linux AppImage + .deb",
-  "Google Drive backup",
+  "Google Drive & Dropbox backup",
   "Studio showcase mode",
 ]
 
