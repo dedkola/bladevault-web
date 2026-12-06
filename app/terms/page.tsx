@@ -74,11 +74,10 @@ const sections = [
     title: "Optional services",
     body: (
       <p>
-        Google Drive and Dropbox backup, AI features, and error reporting are
-        optional. Google Drive, Dropbox, and AI providers are third-party
-        services with their own terms. We may change, limit, or discontinue
-        optional services, and will try to give reasonable notice so you can
-        export or restore your data.
+        Google Drive and Dropbox backup and AI features are optional. Google
+        Drive, Dropbox, and AI providers are third-party services with their own
+        terms. We may change, limit, or discontinue optional services, and will
+        try to give reasonable notice so you can export or restore your data.
       </p>
     ),
   },
