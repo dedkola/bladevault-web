@@ -114,6 +114,11 @@ export const siteConfig = {
     "BladeVault",
   ],
   screenshotPaths: [
+    "/screenshots/hero/wishlist.webp",
+    "/screenshots/hero/price-drops.webp",
+    "/screenshots/hero/insights.webp",
+    "/screenshots/hero/collection.webp",
+    "/screenshots/hero/studio.webp",
     "/screenshots/live/studio-desktop.jpg",
     "/screenshots/live/collection-desktop.jpg",
     "/screenshots/live/studio-ipad.jpg",

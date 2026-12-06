@@ -5,9 +5,11 @@ import { FeatureRail } from "@/components/features/feature-rail"
 import { releaseAnchor } from "@/lib/navigation"
 import { featuredRelease, shortVersion } from "@/lib/releases"
 import { siteConfig } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 import { HeroDownload } from "./hero-download"
-import { HeroWindow } from "./hero-window"
+import { HeroShotFrame } from "./hero-shot-frame"
+import { heroShots } from "./hero-shots"
 import hero from "./homepage-hero.module.css"
 import styles from "./homepage-v3.module.css"
 
@@ -18,49 +20,74 @@ const featuredHref = featuredRelease
 // Hero chips come from the featured release in data/releases.json.
 const newsLinks = (featuredRelease?.highlights ?? []).slice(0, 3)
 
+// Wishlist fills the big bento cell; the other four share a 2x2 grid. Below
+// 901px the bento is two columns, with Wishlist across both.
+const shotSizes = {
+  big: "(min-width: 1440px) 700px, (min-width: 901px) 50vw, 100vw",
+  small: "(min-width: 1440px) 340px, (min-width: 901px) 25vw, 50vw",
+}
+
 export function HomepageHero() {
   return (
     <>
-      <section id="overview" className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowDot} aria-hidden="true" />
-            Local-first knife collection &middot; {siteConfig.releaseVersion}
-          </p>
-          <ul
-            className={hero.ticker}
-            aria-label={`New in BladeVault ${featuredRelease ? shortVersion(featuredRelease.version) : ""}`}
-          >
-            {newsLinks.map((label) => (
-              <li key={label}>
-                <Link href={featuredHref} className={hero.tickerLink}>
-                  <span className={styles.newBadge}>New</span>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <h1 className={styles.heroTitle}>
-            Your knife collection, <em>watched over.</em>
-            <span className={hero.titleAsk}>Now just ask it.</span>
-          </h1>
-          <p className={styles.heroSub}>
-            Paste a link and BladeVault fills in the record. Then it keeps
-            watching prices, care, and backups, and in Chat you can ask anything
-            about your knives and get answers built from your own records.
-          </p>
-          <HeroDownload />
-          <div className={styles.heroTrust} aria-label="Product principles">
-            <span>Free</span>
-            <span>MIT licensed</span>
-            <span>No account</span>
-            <span>Local SQLite</span>
-            <span>Your AI, your keys</span>
+      <section id="overview" className={hero.hero}>
+        <div className={hero.head}>
+          <div>
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowDot} aria-hidden="true" />
+              Local-first knife collection &middot; {siteConfig.releaseVersion}
+            </p>
+            <ul
+              className={hero.ticker}
+              aria-label={`New in BladeVault ${featuredRelease ? shortVersion(featuredRelease.version) : ""}`}
+            >
+              {newsLinks.map((label) => (
+                <li key={label}>
+                  <Link href={featuredHref} className={hero.tickerLink}>
+                    <span className={styles.newBadge}>New</span>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h1 className={cn(styles.heroTitle, hero.title)}>
+              Your knife collection, <em>watched over.</em>
+              <span className={hero.titleAsk}>Now just ask it.</span>
+            </h1>
+          </div>
+
+          <div>
+            <p className={cn(styles.heroSub, hero.sub)}>
+              Paste a link and BladeVault fills in the record. Then it keeps
+              watching prices, care, and backups, and in Chat you can ask
+              anything about your knives and get answers built from your own
+              records.
+            </p>
+            <HeroDownload />
+            <div
+              className={cn(styles.heroTrust, hero.trust)}
+              aria-label="Product principles"
+            >
+              <span>Free</span>
+              <span>MIT licensed</span>
+              <span>No account</span>
+              <span>Local SQLite</span>
+              <span>Your AI, your keys</span>
+            </div>
           </div>
         </div>
 
-        <div className={styles.heroVisual}>
-          <HeroWindow />
+        <div className={hero.bento} aria-label="BladeVault screens">
+          {heroShots.map((shot, i) => (
+            <HeroShotFrame
+              key={shot.id}
+              shot={shot}
+              eager={i === 0}
+              sizes={i === 0 ? shotSizes.big : shotSizes.small}
+              className={hero.bentoTile}
+              style={{ animationDelay: `${120 + i * 90}ms` }}
+            />
+          ))}
 
           <div className={hero.chips} aria-label="What BladeVault is watching">
             <a
