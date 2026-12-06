@@ -6,7 +6,7 @@ export const dynamic = "force-static"
 
 const pageTitle = "Privacy Policy"
 const pageDescription =
-  "How BladeVault handles your data: a local-first app that stores your collection on your device, with opt-in Google Drive or Dropbox backups and error reporting."
+  "How BladeVault handles your data: a local-first app that stores your collection on your device, with opt-in Google Drive and Dropbox backups and no crash or usage reporting."
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -42,7 +42,8 @@ const sections = [
         <p>
           Data leaves your device only when you turn on a feature that needs it:
           Google Drive or Dropbox backup, product import from websites you
-          choose, or crash and usage reporting.
+          choose, or AI features with a provider you configure. BladeVault does
+          not send crash reports or usage statistics.
         </p>
       </>
     ),
@@ -210,28 +211,17 @@ const sections = [
   },
   {
     id: "error-reporting",
-    title: "Crash reports and usage statistics",
+    title: "No crash reports or usage statistics",
     body: (
-      <>
-        <p>
-          BladeVault asks before sending anything. If you agree, crash and error
-          reports and anonymous import statistics are sent to{" "}
-          <a href="https://sentry.io" target="_blank" rel="noreferrer">
-            Sentry
-          </a>
-          . Import statistics contain counts and website domains only, not full
-          product addresses, knife details, or information about you.
-        </p>
-        <p>
-          You can change your answer in{" "}
-          <strong>Settings → About → Send error reports</strong>. Self-hosted
-          servers can turn reporting off with{" "}
-          <code className="font-mono text-sm">
-            BLADEVAULT_ERROR_REPORTING=off
-          </code>
-          .
-        </p>
-      </>
+      <p>
+        Since version 2.6.9, BladeVault does not include error reporting and
+        sends no crash reports or usage statistics to us or to anyone else.
+        Earlier versions could send crash reports and anonymous import counts to{" "}
+        <a href="https://sentry.io" target="_blank" rel="noreferrer">
+          Sentry
+        </a>
+        , but only if you agreed. Updating removes that option.
+      </p>
     ),
   },
   {
@@ -267,8 +257,8 @@ const sections = [
         Local data stays until you delete it. Google Drive and Dropbox backups
         stay in your Drive or Dropbox until you delete them, and Dropbox keeps
         earlier versions for as long as your Dropbox plan keeps version history.
-        Error reports are kept according to Sentry’s retention settings,
-        typically 90 days.
+        Error reports that earlier versions sent with your consent are kept
+        according to Sentry’s retention settings, typically 90 days.
       </p>
     ),
   },
