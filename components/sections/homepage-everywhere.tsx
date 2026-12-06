@@ -22,8 +22,8 @@ export function HomepageEverywhere() {
         <h2>One vault on every screen, safe in your own cloud.</h2>
         <p className={base.sectionIntro}>
           Use the desktop app on Mac, Windows or Linux, or self-host it and open
-          the same vault on iPad and iPhone. Back it up to your own Google Drive
-          or Dropbox and lock it when you step away.
+          the same vault on iPad and iPhone. Back it up to your own Google
+          Drive, Dropbox, or both, and lock it when you step away.
         </p>
       </div>
 

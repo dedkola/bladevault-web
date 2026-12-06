@@ -12,14 +12,14 @@ Promo website for [BladeVault](https://github.com/dedkola/bladevault), the local
 
 The site is built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4, and ships as a fully static export served by Cloudflare Workers. Most of the product is shown through coded, animated app windows built from the site's theme tokens, so they look right in both light and dark mode, with real knife photos from the example vault.
 
-The homepage covers BladeVault 2.6 in these sections:
+The homepage covers BladeVault 2.7 in these sections:
 
 - **Hero** – a switchable app window that plays Chat, Wishlist, and Price Drops scenes in turn (pause, arrow keys, no autoplay with reduced motion), with "New" chips and an announcement bar driven by the newest featured release.
 - **AI chat** (`#ai`) – a scripted copy of the in-app Chat page, an MCP demo player (add a knife in one line, price drops, blades over 4″, missing data), the 21 MCP tools grouped by area, a Chat vs MCP comparison, and an MCP setup generator that gives a copy-ready command or config for Claude Code, Claude Desktop, and other clients.
 - **Wishlist** (`#wishlist`) – the deal board with best deals, a super sale block, and per-store price charts.
 - **Import** (`#import`) – paste a product URL and get a filled record.
 - **Collection** (`#collection`) – Notes, Maintenance, and History tabs.
-- **Everywhere** (`#everywhere`) – Every screen, Google Drive backup, and App lock tabs.
+- **Everywhere** (`#everywhere`) – Every screen, Google Drive and Dropbox backup, and App lock tabs.
 - **Features** (`#features`) – the rail of background features, each opening a tour popup, plus themes and everything else.
 
 Beyond the homepage, the site serves:
