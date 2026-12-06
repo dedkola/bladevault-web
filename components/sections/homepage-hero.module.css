@@ -1,4 +1,4 @@
-/* Hero v4: floating feature banners on the screenshot and the feature rail. */
+/* Hero v4: app screens with floating feature banners, and the feature rail. */
 
 .toneChat {
   --tone: #1f6f78;
@@ -32,6 +32,14 @@
   --tone: var(--bladevault-local);
 }
 
+.toneCompare {
+  --tone: #3d5f94;
+}
+
+.toneImport {
+  --tone: #8a6a12;
+}
+
 :global(.dark) .toneChat {
   --tone: #7cc7cf;
 }
@@ -58,6 +66,14 @@
 
 :global(.dark) .toneAchievements {
   --tone: var(--bladevault-gold);
+}
+
+:global(.dark) .toneCompare {
+  --tone: #9db8e8;
+}
+
+:global(.dark) .toneImport {
+  --tone: #e3c36b;
 }
 
 /* ---------- release ticker ---------- */
@@ -110,49 +126,80 @@
 /* ---------- floating banners ---------- */
 
 .chip {
-  position: absolute;
-  z-index: 4;
+  position: relative;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  padding: 9px 14px 9px 9px;
-  border: 1px solid color-mix(in srgb, var(--bladevault-gold) 34%, transparent);
-  border-radius: 16px;
+  padding: 11px 16px 11px 11px;
+  border: 1px solid transparent;
+  border-radius: 18px;
   color: var(--hp-ink);
-  background: color-mix(in srgb, var(--hp-card) 90%, transparent);
-  box-shadow: 0 18px 44px
-    color-mix(in srgb, var(--bladevault-olive) 18%, transparent);
+  /* A glass card with a border that fades from the tone into gold. */
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--hp-card) 88%, transparent),
+        color-mix(in srgb, var(--hp-card) 88%, transparent)
+      )
+      padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--tone) 55%, transparent),
+        color-mix(in srgb, var(--bladevault-gold) 18%, transparent) 55%,
+        color-mix(in srgb, var(--tone) 30%, transparent)
+      )
+      border-box;
+  box-shadow:
+    0 22px 48px -18px
+      color-mix(in srgb, var(--bladevault-olive) 30%, transparent),
+    0 10px 30px -16px color-mix(in srgb, var(--tone) 55%, transparent);
   text-decoration: none;
-  backdrop-filter: blur(12px);
+  white-space: nowrap;
+  backdrop-filter: blur(14px) saturate(1.2);
   animation:
-    chipRise 800ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    chipFloat 7s ease-in-out infinite;
-  transition: border-color 160ms ease;
+    chipRise 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 400ms) both,
+    chipFloat var(--float-duration, 7s) ease-in-out var(--float-delay, 0s)
+      infinite;
+  transition:
+    scale 200ms ease,
+    box-shadow 200ms ease;
 }
 
-.chip:hover {
-  border-color: var(--bladevault-gold);
+.chip:hover,
+.chip:focus-visible {
+  box-shadow:
+    0 26px 56px -18px
+      color-mix(in srgb, var(--bladevault-olive) 36%, transparent),
+    0 12px 36px -12px color-mix(in srgb, var(--tone) 70%, transparent);
+  scale: 1.04;
 }
 
 .chipIcon {
+  position: relative;
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 13px;
   color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 14%, var(--hp-card));
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      color-mix(in srgb, var(--tone) 26%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--tone) 12%, var(--hp-card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 22%, transparent);
 }
 
 .chipIcon svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
 }
 
 .chipText {
   display: grid;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -162,43 +209,56 @@
   align-items: center;
   color: var(--tone);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .chipText strong {
-  font-size: 13.5px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 15px;
   font-weight: 650;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.25;
-  white-space: nowrap;
-}
-
-.chipText strong s {
-  margin-left: 2px;
-  color: var(--hp-muted);
-  font-weight: 500;
 }
 
 .chipText > span {
   color: var(--hp-muted);
-  font-size: 11px;
-  white-space: nowrap;
+  font-size: 12px;
 }
 
-/* Second line of a two-line chip title: prices sit under the knife name. */
-
 .pct {
-  margin-left: 6px;
-  padding: 2px 6px;
-  border-radius: 6px;
+  padding: 2px 7px;
+  border-radius: 7px;
   color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0;
+}
+
+.chipSpark {
+  width: 40px;
+  height: 22px;
+  flex: none;
+  margin-left: 2px;
+  overflow: visible;
+}
+
+.chipSpark path {
+  fill: none;
+  stroke: var(--tone);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.chipSpark circle {
+  fill: var(--tone);
 }
 
 .live {
@@ -209,24 +269,152 @@
   animation: livePulse 2s infinite;
 }
 
-/* The banners float over the lower corners of the bento, away from the
-   Wishlist deal cards and the screen titles. */
-.chipSale {
-  right: -12px;
-  bottom: 22px;
-  animation-delay: 500ms, 1.6s;
+/* ---- banner placement ---- */
+
+/* Below 1400px the banners run as a marquee above the screens; the second
+   copy of the list closes the loop. Hover or focus pauses it. */
+.chips {
+  margin: clamp(1rem, 2vw, 1.6rem) -16px 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
 }
 
-.chipDrive {
-  bottom: 16px;
-  left: -18px;
-  animation-delay: 850ms, 4s;
+.chipMarquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
 }
 
-/* Desktop: the banner row takes no grid cell, so only the banners show. */
-@media (min-width: 701px) {
+.chips:hover .chipMarquee,
+.chips:focus-within .chipMarquee {
+  animation-play-state: paused;
+}
+
+.chipTrack {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 10px 14px 26px 0;
+  list-style: none;
+}
+
+.chipSlot {
+  display: flex;
+}
+
+/* Wide screens: the screens step in to leave a lane on each side, and each
+   banner takes a slot in a zigzag down the lane, leaning only onto the
+   frame edges. Past 1488px the lane also uses the page margin. */
+@media (min-width: 1400px) {
+  .stage {
+    --outside: max(0px, (min(100vw, 1600px) - 1488px) / 2);
+    --lane: max(0px, 216px - var(--outside));
+    --chip-h: 70px;
+    --overhang: 30px;
+    position: relative;
+    margin: calc(var(--overhang) + 1.25rem) 0 calc(var(--chip-h) - 6px);
+    padding-inline: var(--lane);
+  }
+
+  .stage::before {
+    position: absolute;
+    z-index: -1;
+    inset: -8% -2%;
+    background:
+      radial-gradient(
+        26rem 22rem at 6% 50%,
+        color-mix(in srgb, var(--bladevault-gold) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        26rem 22rem at 94% 50%,
+        color-mix(in srgb, var(--bladevault-olive) 12%, transparent),
+        transparent 70%
+      );
+    content: "";
+    filter: blur(8px);
+    pointer-events: none;
+  }
+
+  .stage .bento {
+    margin-top: 0;
+  }
+
   .chips {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    margin: 0;
+    overflow: visible;
+    mask-image: none;
+    pointer-events: none;
+  }
+
+  .chipMarquee {
     display: contents;
+  }
+
+  .chipTrack {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+
+  .chipTrackCopy {
+    display: none;
+  }
+
+  .chipSlot {
+    position: absolute;
+    top: calc(
+      var(--row) * (100% + 2 * var(--overhang) - var(--chip-h)) / 3 -
+        var(--overhang)
+    );
+    pointer-events: auto;
+  }
+
+  .chipSlot[data-slot^="l"] {
+    left: calc(var(--nudge) - var(--outside));
+  }
+
+  .chipSlot[data-slot^="r"] {
+    right: calc(var(--nudge) - var(--outside));
+  }
+
+  .chipSlot[data-slot$="1"] {
+    --row: 0;
+    --nudge: -12px;
+  }
+
+  .chipSlot[data-slot$="2"] {
+    --row: 1;
+    --nudge: 18px;
+  }
+
+  .chipSlot[data-slot$="3"] {
+    --row: 2;
+    --nudge: 4px;
+  }
+
+  .chipSlot[data-slot$="4"] {
+    --row: 3;
+    --nudge: 26px;
+  }
+
+  .chipSlot[data-slot="bottom"] {
+    top: calc(100% - 18px);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .chip {
+    min-height: var(--chip-h);
   }
 }
 
@@ -267,6 +455,11 @@
 }
 
 /* Wishlist takes a 2x2 cell; the other four screens fill a 2x2 beside it. */
+.stage {
+  position: relative;
+  isolation: isolate;
+}
+
 .bento {
   position: relative;
   display: grid;
@@ -628,6 +821,12 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes livePulse {
   0% {
     box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 50%, transparent);
@@ -641,14 +840,38 @@
   .chip,
   .live,
   .head,
-  .bentoTile {
+  .bentoTile,
+  .chipMarquee {
     animation: none;
   }
 
   .card,
+  .chip,
   .tickerLink,
   .bentoTile {
     transition: none;
+  }
+}
+
+/* Without motion the marquee becomes a row you swipe. */
+@media (prefers-reduced-motion: reduce) and (max-width: 1399px) {
+  .chips {
+    overflow-x: auto;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .chipTrack {
+    padding-left: 16px;
+  }
+
+  .chipTrackCopy {
+    display: none;
+  }
+
+  .chipSlot {
+    scroll-snap-align: start;
   }
 }
 
@@ -665,7 +888,7 @@
   }
 }
 
-/* On phones the banners become a row you swipe under the screenshot. */
+/* The headline and the intro stack. */
 @media (max-width: 1180px) {
   .head {
     grid-template-columns: minmax(0, 1fr);
@@ -698,26 +921,6 @@
   /* The lightbox's "Open screenshot" badge would cover a small screen. */
   .frameShot > span {
     display: none;
-  }
-
-  .chips {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin: 12px -16px 0;
-    padding: 4px 16px 10px;
-    overflow-x: auto;
-    scroll-padding-inline: 16px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .chip {
-    position: static;
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    animation: chipRise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .cards {

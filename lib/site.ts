@@ -154,7 +154,7 @@ export const siteConfig = {
     "Multiple named comparison lists and PDF exports",
     "Source-page screenshots saved with URL imports",
     "Optional local app password lock",
-    "Local-first storage, local ZIP and automatic Google Drive backups, and MCP access",
+    "Local-first storage, local ZIP and automatic Google Drive or Dropbox backups, and MCP access",
     "21 MCP tools, read-only by default, with opt-in audited writes, adding knives with photos, and copy-ready Claude Code and Claude Desktop setup",
     "Native desktop apps for macOS, Windows, and Linux (AppImage and Debian)",
     "Self-hosted browser access on iPad and iPhone with Docker or Helm",

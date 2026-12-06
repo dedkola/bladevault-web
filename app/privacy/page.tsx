@@ -6,7 +6,7 @@ export const dynamic = "force-static"
 
 const pageTitle = "Privacy Policy"
 const pageDescription =
-  "How BladeVault handles your data: a local-first app that stores your collection on your device, with opt-in Google Drive backups and error reporting."
+  "How BladeVault handles your data: a local-first app that stores your collection on your device, with opt-in Google Drive or Dropbox backups and error reporting."
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -41,8 +41,8 @@ const sections = [
         </p>
         <p>
           Data leaves your device only when you turn on a feature that needs it:
-          Google Drive backup, product import from websites you choose, or crash
-          and usage reporting.
+          Google Drive or Dropbox backup, product import from websites you
+          choose, or crash and usage reporting.
         </p>
       </>
     ),
@@ -116,6 +116,62 @@ const sections = [
     ),
   },
   {
+    id: "dropbox",
+    title: "Dropbox backup",
+    body: (
+      <>
+        <p>
+          Dropbox backup is optional. If you choose{" "}
+          <strong>Connect Dropbox</strong>, you sign in to Dropbox and give
+          BladeVault access to its own app folder with the{" "}
+          <code className="font-mono text-sm">files.metadata.read</code>,{" "}
+          <code className="font-mono text-sm">files.content.read</code>, and{" "}
+          <code className="font-mono text-sm">files.content.write</code>{" "}
+          permissions. BladeVault cannot see or change anything in your Dropbox
+          outside that folder.
+        </p>
+        <p>With that access, BladeVault:</p>
+        <ul>
+          <li>
+            uploads your backup archive (
+            <code className="font-mono text-sm">bladevault-data.tar.gz</code>)
+            to its app folder, replacing the previous copy. Dropbox keeps
+            earlier copies in the file’s version history;
+          </li>
+          <li>
+            reads that archive’s name, size, and modification time to show
+            backup status;
+          </li>
+          <li>downloads that archive when you ask to restore it.</li>
+        </ul>
+        <p>
+          Backup archives travel directly between your BladeVault installation
+          and Dropbox. They are never sent to or stored on BladeVault servers.
+        </p>
+        <p>
+          Dropbox sign-in uses PKCE and needs no app secret. The same sign-in
+          service at bladevault.pro receives the one-time sign-in code and the
+          refresh token only to exchange them with Dropbox, and does not store
+          them. The refresh token is saved on your device in BladeVault’s
+          private control folder, which is never included in backup archives.
+        </p>
+        <p>
+          You can disconnect Dropbox in BladeVault at any time, which revokes
+          the token with Dropbox and deletes it from your device. You can also
+          remove access from your{" "}
+          <a
+            href="https://www.dropbox.com/account/connected_apps"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Dropbox connected apps
+          </a>
+          . Backup files already in your Dropbox remain yours to keep or delete.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "limited-use",
     title: "Google API Services User Data Policy",
     body: (
@@ -146,9 +202,9 @@ const sections = [
         BladeVault previously offered an optional cloud backup service with a
         BladeVault account. That service has been discontinued, and the app no
         longer offers BladeVault account sign-in or uploads backups to
-        BladeVault servers. Google Drive backup replaces it. If you used the old
-        service and have a question about data from it, contact us using the
-        details below.
+        BladeVault servers. Google Drive and Dropbox backup replace it. If you
+        used the old service and have a question about data from it, contact us
+        using the details below.
       </p>
     ),
   },
@@ -208,9 +264,11 @@ const sections = [
     title: "Retention and deletion",
     body: (
       <p>
-        Local data stays until you delete it. Google Drive backups stay in your
-        Drive until you delete them. Error reports are kept according to
-        Sentry’s retention settings, typically 90 days.
+        Local data stays until you delete it. Google Drive and Dropbox backups
+        stay in your Drive or Dropbox until you delete them, and Dropbox keeps
+        earlier versions for as long as your Dropbox plan keeps version history.
+        Error reports are kept according to Sentry’s retention settings,
+        typically 90 days.
       </p>
     ),
   },
@@ -219,9 +277,10 @@ const sections = [
     title: "Security",
     body: (
       <p>
-        Google sign-in uses OAuth with PKCE, connections use HTTPS, and Drive
-        access is limited to files BladeVault creates. No system is perfectly
-        secure, so keep your device and Google account protected.
+        Google and Dropbox sign-ins use OAuth with PKCE, connections use HTTPS,
+        and access is limited to files BladeVault creates in Google Drive or to
+        its own app folder in Dropbox. No system is perfectly secure, so keep
+        your device and cloud accounts protected.
       </p>
     ),
   },
@@ -263,7 +322,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="BladeVault / Legal"
       title="Privacy Policy"
-      updated="November 13, 2026"
+      updated="December 6, 2026"
       intro={
         <p>
           This policy explains what data the BladeVault apps (desktop, Docker,

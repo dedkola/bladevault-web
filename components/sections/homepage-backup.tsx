@@ -12,22 +12,22 @@ import styles from "./homepage-v3.module.css"
 const steps = [
   {
     icon: KeyRound,
-    title: "Connect Google Drive",
-    body: "Sign in with Google once. BladeVault asks only for drive.file access, so it can see the files it creates and nothing else in your Drive.",
+    title: "Connect Google Drive or Dropbox",
+    body: "Sign in once and the window closes by itself. BladeVault sees only the files it creates: a BladeVault folder in your Drive, or its own app folder in your Dropbox.",
   },
   {
     icon: FolderArchive,
     title: "Back up automatically",
-    body: "Turn on Automatic backup to Google Drive and BladeVault keeps one archive of records, notes, history, and images current in a BladeVault folder in your Drive. It never touches BladeVault servers.",
+    body: "Turn on Automatic backup and BladeVault keeps one archive of records, notes, history, and images current in your cloud, and Dropbox also keeps earlier versions. It never touches BladeVault servers.",
   },
   {
     icon: RefreshCcw,
     title: "Restore anywhere",
-    body: "On a new computer, open Settings → Backup & Restore, sign in to the same Google account, and restore while a progress bar tracks it. Local ZIP backup sits on the same tab.",
+    body: "On a new computer, open Settings → Backup & Restore, connect the same Google or Dropbox account, and restore while a progress bar tracks it. Local ZIP backup sits on the same tab.",
   },
 ]
 
-// Google Drive backup: a tab of the homepage "everywhere" section.
+// Google Drive and Dropbox backup: a tab of the homepage "everywhere" section.
 export function BackupPanel() {
   return (
     <>
@@ -47,8 +47,8 @@ export function BackupPanel() {
         <div className={styles.backupCloud}>
           <CloudMark className={styles.backupCloudArt} />
           <div className={styles.backupCloudLabel}>
-            <strong>Your Google Drive</strong>
-            <span>BladeVault / bladevault-data.tar.gz</span>
+            <strong>Google Drive or Dropbox</strong>
+            <span>bladevault-data.tar.gz</span>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export function BackupPanel() {
             <Tablet />
           </span>
           <strong>Any other device</strong>
-          <span>Same Google account</span>
+          <span>Same cloud account</span>
         </div>
       </div>
 
