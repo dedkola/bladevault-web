@@ -209,17 +209,189 @@
   animation: livePulse 2s infinite;
 }
 
-/* Both banners hang below the window so they don't cover the scenes. */
+/* The banners float over the lower corners of the bento, away from the
+   Wishlist deal cards and the screen titles. */
 .chipSale {
-  bottom: -62px;
-  left: -46px;
+  right: -12px;
+  bottom: 22px;
   animation-delay: 500ms, 1.6s;
 }
 
 .chipDrive {
-  right: 6%;
-  bottom: -66px;
+  bottom: 16px;
+  left: -18px;
   animation-delay: 850ms, 4s;
+}
+
+/* Desktop: the banner row takes no grid cell, so only the banners show. */
+@media (min-width: 701px) {
+  .chips {
+    display: contents;
+  }
+}
+
+/* ---------- hero layout: headline row, then the screens ---------- */
+
+.hero {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 3.2vw, 3rem) clamp(3rem, 5vw, 5rem);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(22rem, 1fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: end;
+  animation: tileIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scoped to .head so these win over the shared heroTitle, heroSub and
+   heroTrust rules in homepage-v3.module.css whatever order the CSS loads in. */
+.head .title {
+  max-width: none;
+  font-size: clamp(3rem, 4.5vw, 4.9rem);
+  line-height: 0.92;
+}
+
+.head .sub {
+  max-width: 48ch;
+  margin-top: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.head .trust {
+  margin-top: 16px;
+}
+
+/* Wishlist takes a 2x2 cell; the other four screens fill a 2x2 beside it. */
+.bento {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(1.5rem, 2.4vw, 2.2rem);
+}
+
+.bentoTile {
+  animation: tileIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition:
+    translate 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.bentoTile:hover,
+.bentoTile:focus-within {
+  translate: 0 -3px;
+  box-shadow: 0 30px 70px
+    color-mix(in srgb, var(--bladevault-olive) 22%, transparent);
+}
+
+.bentoTile[data-shot="wishlist"] {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+  grid-column: span 2;
+}
+
+.bentoTile[data-shot="wishlist"] .frameShot {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.bentoTile[data-shot="wishlist"] .frameImage {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* ---------- screen frame ---------- */
+
+.frame {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hp-line);
+  border-radius: 12px;
+  background: var(--hp-card);
+  box-shadow: 0 22px 60px
+    color-mix(in srgb, var(--bladevault-olive) 16%, transparent);
+  container: shot-frame / inline-size;
+}
+
+.frameBar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border-bottom: 1px solid var(--hp-line-faint);
+  background: var(--hp-secondary);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.frameLabel {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  color: var(--hp-ink);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.frameLabel svg {
+  width: 12px;
+  height: 12px;
+  color: var(--hp-title);
+}
+
+.frameCaption {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--hp-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A narrow screen keeps its name but drops the caption rather than cut it. */
+@container shot-frame (max-width: 330px) {
+  .frameCaption {
+    display: none;
+  }
+}
+
+.frameShot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #fff;
+}
+
+.frameImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2392 / 1496;
+  object-fit: cover;
+  object-position: top left;
+}
+
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* ---------- feature rail ---------- */
@@ -467,12 +639,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .chip,
-  .live {
+  .live,
+  .head,
+  .bentoTile {
     animation: none;
   }
 
   .card,
-  .tickerLink {
+  .tickerLink,
+  .bentoTile {
     transition: none;
   }
 }
@@ -480,10 +655,6 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 1320px) {
-  .chipSale {
-    left: -14px;
-  }
-
   /* Seven cards: Chat takes two columns so the rows come out even. */
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -495,8 +666,42 @@
 }
 
 /* On phones the banners become a row you swipe under the screenshot. */
+@media (max-width: 1180px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Tablets: Wishlist runs full width above a 2x2 of the other screens. */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bentoTile[data-shot="wishlist"] {
+    display: block;
+    grid-row: auto;
+  }
+
+  .bentoTile[data-shot="wishlist"] .frameImage {
+    height: auto;
+    aspect-ratio: 2392 / 1496;
+  }
+}
+
 @media (max-width: 700px) {
+  .frameCaption {
+    display: none;
+  }
+
+  /* The lightbox's "Open screenshot" badge would cover a small screen. */
+  .frameShot > span {
+    display: none;
+  }
+
   .chips {
+    grid-column: 1 / -1;
     display: flex;
     gap: 10px;
     align-items: flex-start;
