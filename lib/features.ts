@@ -159,7 +159,7 @@ export const features: readonly Feature[] = [
     visual: "spark",
     promise: "Every store that sells your knife, on one chart.",
     intro:
-      "Price Drops checks the stores that sell the knives you monitor and records every price and stock change. It checks gently, one product at a time per store, and other stores are searched for listings you did not add yourself. What to monitor is one choice: “Wishlist only” (the default), “Everything, Wishlist first”, or “Selected knives”. With Everything, the rest of your collection is checked after the Wishlist, at most once a day, and speaks up only for a super sale or a target price.",
+      "Price Drops checks the stores that sell the knives you monitor and records every price and stock change. It checks gently, one product at a time per store, and other stores are searched for listings you did not add yourself. What to monitor is one choice: “Wishlist only” (the default), “Everything, Wishlist first”, or “Selected knives”. With Everything, the rest of your collection is checked after the Wishlist, at most once a day, and speaks up only for a super sale or a target price. The price monitoring button in the footer pauses or resumes checks, switches between the Wishlist and the whole collection, and starts Check all.",
     since: "v2.6.0",
     windowPath: "Price Drops",
     steps: [

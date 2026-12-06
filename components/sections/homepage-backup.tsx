@@ -12,13 +12,13 @@ import styles from "./homepage-v3.module.css"
 const steps = [
   {
     icon: KeyRound,
-    title: "Connect Google Drive or Dropbox",
-    body: "Sign in once and the window closes by itself. BladeVault sees only the files it creates: a BladeVault folder in your Drive, or its own app folder in your Dropbox.",
+    title: "Connect Google Drive, Dropbox, or both",
+    body: "Connect each in one click: sign in once and the window closes by itself. BladeVault sees only the files it creates: a BladeVault folder in your Drive, or its own app folder in your Dropbox.",
   },
   {
     icon: FolderArchive,
     title: "Back up automatically",
-    body: "Turn on Automatic backup and BladeVault keeps one archive of records, notes, history, and images current in your cloud, and Dropbox also keeps earlier versions. It never touches BladeVault servers.",
+    body: "Turn on Automatic backup and BladeVault keeps one archive of records, notes, history, and images current in your cloud. With both connected, it saves to Google Drive and Dropbox one after the other, and Dropbox also keeps earlier versions. It never touches BladeVault servers.",
   },
   {
     icon: RefreshCcw,
@@ -47,7 +47,7 @@ export function BackupPanel() {
         <div className={styles.backupCloud}>
           <CloudMark className={styles.backupCloudArt} />
           <div className={styles.backupCloudLabel}>
-            <strong>Google Drive or Dropbox</strong>
+            <strong>Google Drive + Dropbox</strong>
             <span>bladevault-data.tar.gz</span>
           </div>
         </div>

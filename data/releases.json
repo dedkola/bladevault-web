@@ -1,5 +1,26 @@
 [
   {
+    "version": "v2.7.0",
+    "date": "2026-12-06",
+    "major": true,
+    "announcement": {
+      "title": "Back up to Google Drive and Dropbox in BladeVault 2.7.",
+      "body": "Connect both clouds in one click each and automatic backup saves to both. A new footer button pauses or resumes price monitoring."
+    },
+    "highlights": [
+      "Dropbox backup",
+      "Back up to both clouds",
+      "Price monitoring button"
+    ],
+    "changes": [
+      "Pause or resume price monitoring, choose Wishlist or the whole collection, and start Check all from a new price monitoring button in the footer.",
+      "Back up and restore your vault with Dropbox as well as Google Drive, connected in one click.",
+      "Connect Google Drive and Dropbox together; automatic backup saves to both, one after the other.",
+      "AI price monitoring now works with models that don't accept a temperature setting, such as Claude Haiku 5.5 and Sonnet 5.5.",
+      "The documentation adds guides for the Wishlist, Inbox and notifications, AI setup, Studio, and notes, a Price Drops quickstart, and Settings, keyboard shortcut, and FAQ reference pages."
+    ]
+  },
+  {
     "version": "v2.6.9",
     "date": "2026-12-04",
     "changes": [
