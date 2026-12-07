@@ -49,7 +49,9 @@ Preview URLs on `workers.dev` won't transform images (see above).
 
 - [x] `routes` in `wrangler.jsonc` attach the apex and `www` as custom domains on deploy. Cloudflare creates the DNS records and certificates.
 - [ ] Remove the conflicting Vercel A/CNAME records for `bladevault.pro` / `www`.
-- [ ] Decide the `www` ↔ apex canonical, and add a Redirect Rule (Rules → Redirect Rules) for the other host.
+- [x] Redirect Rule (Rules → Redirect Rules, "Redirect from WWW to root" template): `https://www.*` → `https://${1}`, 301, query string preserved. The apex is canonical. Keep the `www` route in `wrangler.jsonc`, because it owns the DNS record the rule needs.
+- [x] SSL/TLS → Edge Certificates → **Always Use HTTPS** is on. `http://www…` takes two hops (https, then apex).
+- [x] Caching → Configuration → **Crawler Hints** is on (IndexNow for Bing and Yandex).
 - [ ] Check `video.bladevault.pro` separately. It isn't served by this project, so make sure its DNS record survives the zone move.
 
 ### 5. Verify in production

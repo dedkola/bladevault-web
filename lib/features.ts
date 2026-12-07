@@ -43,6 +43,8 @@ export type Feature = {
   visual?: "spark" | "bars"
   /** One-line promise at the top of the tour. */
   promise: string
+  /** Search-result title, before " | BladeVault". Keep it under 48 characters. */
+  metaTitle: string
   /** Longer intro paragraph for the tour and the page description. */
   intro: string
   /** Release that introduced or last reshaped the feature. */
@@ -70,6 +72,7 @@ export const features: readonly Feature[] = [
       ["Reasoning", "4 levels"],
     ],
     promise: "Ask your collection a question, get an answer you can check.",
+    metaTitle: "AI Chat for your knife collection",
     intro:
       "Chat answers questions about your collection, prices, price watches and maintenance with the AI connection you already set up for Price Drops: OpenCode Go, OpenAI, a gateway, or Ollama and LM Studio on your own computer. Every answer shows the knife cards and price tables it was built from, and chats are saved in your vault. This first version only reads; it never changes a record.",
     since: "v2.6.0",
@@ -116,6 +119,7 @@ export const features: readonly Feature[] = [
       ["Off today", "$639"],
     ],
     promise: "Know which knife on your list is actually a deal today.",
+    metaTitle: "Knife Wishlist with deal tracking",
     intro:
       "The Wishlist is the list of knives you plan to buy, sorted by how good the price is right now. Every row shows today's best price against the regular price, where it sits in its 90-day range, and which way it moved over 30 days. Price Drops watches the list by default.",
     since: "v2.5.20",
@@ -158,6 +162,7 @@ export const features: readonly Feature[] = [
     cta: "Watch a knife",
     visual: "spark",
     promise: "Every store that sells your knife, on one chart.",
+    metaTitle: "Knife price drop tracker across stores",
     intro:
       "Price Drops checks the stores that sell the knives you monitor and records every price and stock change. It checks gently, one product at a time per store, and other stores are searched for listings you did not add yourself. What to monitor is one choice: “Wishlist only” (the default), “Everything, Wishlist first”, or “Selected knives”. With Everything, the rest of your collection is checked after the Wishlist, at most once a day, and speaks up only for a super sale or a target price. The price monitoring button in the footer pauses or resumes checks, switches between the Wishlist and the whole collection, and starts Check all.",
     since: "v2.6.0",
@@ -200,6 +205,7 @@ export const features: readonly Feature[] = [
     cta: "Observe or act",
     visual: "bars",
     promise: "An assistant that looks over price monitoring for you.",
+    metaTitle: "AI supervisor for knife price monitoring",
     intro:
       "With AI connected, the supervisor looks over all of price monitoring when something changes and decides what needs attention. In Observe it only records its plan. In Act it moves checks forward, retries failing pages, cross-checks stores and leaves advice in the Inbox, always within fixed limits.",
     since: "v2.5.10",
@@ -246,6 +252,7 @@ export const features: readonly Feature[] = [
       ["System", "1"],
     ],
     promise: "One place for everything that needs you.",
+    metaTitle: "Inbox for knife price and care alerts",
     intro:
       "Price drops and restocks, care that is due, failed backups and the supervisor's notes all arrive in one Inbox behind the bell in the header. Tabs split it by kind, and alert thresholds keep small price moves from making noise.",
     since: "v2.5.1",
@@ -291,6 +298,7 @@ export const features: readonly Feature[] = [
       ["Up to date", "21"],
     ],
     promise: "Sharpen, clean and lube on time, without a spreadsheet.",
+    metaTitle: "Knife maintenance and care reminders",
     intro:
       "Maintenance has its own page in the sidebar. It shows which knives are due for sharpening, cleaning or lubrication, a Coming up timeline you can reschedule, and a Care history of every session per knife.",
     since: "v2.5.0",
@@ -337,6 +345,7 @@ export const features: readonly Feature[] = [
       ["Rank", "Collector"],
     ],
     promise: "Your collection, scored. Quietly, if you like.",
+    metaTitle: "Knife collection achievements and badges",
     intro:
       "BladeVault awards badges as the collection grows: your 100th knife, new makers, steels and countries, care habits, complete records and lucky finds on Price Drops. Points from each tier add up to a collector rank.",
     since: "v2.5.10",

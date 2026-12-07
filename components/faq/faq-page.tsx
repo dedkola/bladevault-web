@@ -4,6 +4,7 @@ import {
   BookOpen,
   ChevronDown,
   Heart,
+  Info,
   LifeBuoy,
   Mail,
   MessageSquare,
@@ -18,6 +19,7 @@ import Link from "next/link"
 import { faqCount, faqGroups, type FaqGroup, type FaqItem } from "@/lib/faq"
 
 const groupIcons: Record<string, LucideIcon> = {
+  about: Info,
   "price-monitoring": TrendingDown,
   "wishlist-ownership": Heart,
   badges: Trophy,

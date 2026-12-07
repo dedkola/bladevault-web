@@ -8,7 +8,7 @@ export const dynamic = "force-static"
 
 const pageTitle = "Frequently asked questions"
 const pageDescription =
-  "Short answers about BladeVault price monitoring, AI, the Wishlist, badges, care, Chat, your data, and pricing."
+  "Short answers about what BladeVault is, price monitoring, AI, the Wishlist, badges, care, Chat, your data, and pricing."
 
 const socialImageAlt =
   "BladeVault preview card for a local-first, AI-ready knife collection manager"

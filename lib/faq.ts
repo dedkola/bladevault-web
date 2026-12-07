@@ -25,6 +25,59 @@ export type FaqGroup = {
 // setting.
 export const faqGroups: readonly FaqGroup[] = [
   {
+    id: "about",
+    title: "About BladeVault",
+    blurb: "What the app is, where to get it, and which devices it runs on.",
+    items: [
+      {
+        id: "what-is-bladevault",
+        question: "What is BladeVault?",
+        lead: "BladeVault is a free, open-source app for tracking your knife collection on Mac, Windows and Linux, with your data stored locally on your own computer.",
+        paragraphs: [
+          "You add knives by pasting a product link or by hand, then keep notes, photos, care reminders, and history for each one. The Wishlist and Price Drops watch store prices for knives you want, and Chat answers questions about your collection from your own records.",
+          "BladeVault is MIT licensed and needs no account. The source code is public on GitHub.",
+        ],
+        links: [
+          { label: "Features", href: "/features" },
+          { label: "Quickstart", href: "/docs/get-started/quickstart" },
+        ],
+      },
+      {
+        id: "official-download",
+        question: "Where do I download the official BladeVault?",
+        lead: "From bladevault.pro or from the Releases page of the dedkola/bladevault repository on GitHub.",
+        paragraphs: [
+          "Both point to the same builds: a DMG for macOS, an installer for Windows, and an AppImage or Debian package for Linux. You can also run it with Docker or Helm on your own server.",
+        ],
+        links: [
+          {
+            label: "Desktop install guide",
+            href: "/docs/installation/desktop",
+          },
+          {
+            label: "Releases on GitHub",
+            href: "https://github.com/dedkola/bladevault/releases/latest",
+          },
+        ],
+      },
+      {
+        id: "iphone-ipad",
+        question: "Is there an iPhone or iPad app?",
+        lead: "There is no App Store app. You can use BladeVault on an iPhone or iPad in Safari through a self-hosted instance.",
+        paragraphs: [
+          "Run BladeVault with Docker or Helm on a computer or server at home, then open it in Safari on the iPhone or iPad. Turn on App lock when others share that network.",
+        ],
+        links: [
+          { label: "Docker install", href: "/docs/installation/docker" },
+          {
+            label: "Docs FAQ",
+            href: "/docs/reference/faq#can-i-use-bladevault-on-an-iphone-or-ipad",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "price-monitoring",
     title: "Price monitoring",
     blurb: "How Price Drops checks stores, where it runs, and when AI helps.",
