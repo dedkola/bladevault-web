@@ -1,5 +1,22 @@
 [
   {
+    "version": "v2.7.1",
+    "date": "2026-12-07",
+    "changes": [
+      "Add knives you plan to buy to the Wishlist without counting them as owned, mark them bought when they arrive, and choose in Settings whether they also appear in Collection.",
+      "Insights now shows the total value of your collection in US dollars, converting prices in other currencies.",
+      "Collection has a new Wishlist tab after Pinned that lists your wishlist knives, so you can browse them like the collection and edit, compare, pin or delete them in bulk.",
+      "The daily AI summary in the Inbox now opens the knife its title is about, and the knife names in its text link to each knife's price details.",
+      "Knives you add to the Wishlist now count as not bought yet and leave your collection until you mark them bought; \"Already own it\" puts one back.",
+      "Classic collection cards now have a wishlist heart to add or remove a knife from the Wishlist straight from the grid.",
+      "The Edit knife page is now a compact two-column layout with photos, ownership and price monitoring beside the specs, and Save sits at the top right on Edit and Add (⌘S / Ctrl+S saves while editing).",
+      "The Price Drops row button that opens a knife now shows an open icon instead of a chart.",
+      "Fixed several theme glitches: Shelf's Add button, Inbox width on phones, unreadable pinned knives in Phosphor and Classic dark, and panels covering the footer.",
+      "Collection columns, Ledger's tabs and search, and Modern's phone toolbar no longer cut off their labels.",
+      "Add wishlist-only knives that don't count as owned (data, API, MCP)."
+    ]
+  },
+  {
     "version": "v2.7.0",
     "date": "2026-12-06",
     "major": true,
