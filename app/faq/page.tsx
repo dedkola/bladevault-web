@@ -8,7 +8,10 @@ export const dynamic = "force-static"
 
 const pageTitle = "Frequently asked questions"
 const pageDescription =
-  "Short answers about BladeVault: how badges are awarded, how price monitoring works and where it runs, whether it needs AI, where your data goes, what the app costs, why Wishlist items are not counted, Maintenance vs History, the Coming up timeline, and Chat."
+  "Short answers about BladeVault price monitoring, AI, the Wishlist, badges, care, Chat, your data, and pricing."
+
+const socialImageAlt =
+  "BladeVault preview card for a local-first, AI-ready knife collection manager"
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -20,10 +23,12 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     url: "/faq",
+    images: [{ url: "/opengraph-image", alt: socialImageAlt }],
   },
   twitter: {
     title: pageTitle,
     description: pageDescription,
+    images: [{ url: "/opengraph-image", alt: socialImageAlt }],
   },
 }
 

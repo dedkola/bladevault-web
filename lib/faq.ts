@@ -290,10 +290,11 @@ export const faqGroups: readonly FaqGroup[] = [
       {
         id: "what-data-is-sent",
         question: "What data is sent, and where?",
-        lead: "By default, nothing leaves your device. Data moves only for the optional features you turn on.",
+        lead: "Nothing is sent to BladeVault servers. Your vault stays on your device, and data moves only between the app and the services a feature needs.",
         bullets: [
           "Collection, notes, photos, settings, and price history stay in your local BladeVault data folder and SQLite database.",
           "Google Drive or Dropbox backup: the archive travels directly between the app and your own Drive or Dropbox folder. It never passes through BladeVault servers.",
+          "Price monitoring, on by default for knives with a product link, requests those product pages directly from the stores you monitor.",
           "Product import fetches the page you choose directly from that store.",
           "AI: the content each request needs goes to the OpenAI-compatible provider you configure. Notes, photos, and keys are never sent. A local model keeps everything on your computer.",
           "There are no crash reports or usage statistics since version 2.6.9, and no account is required.",
@@ -327,10 +328,6 @@ export const faqCount = faqGroups.reduce(
   (total, group) => total + group.items.length,
   0
 )
-
-export function faqItemIndex(group: FaqGroup, item: FaqItem) {
-  return group.items.indexOf(item) + 1
-}
 
 export function faqAnswerText(item: FaqItem) {
   const parts: string[] = [item.lead, ...(item.paragraphs ?? [])]

@@ -4,6 +4,7 @@ import {
   BookOpen,
   ChevronDown,
   Heart,
+  LifeBuoy,
   Mail,
   MessageSquare,
   ShieldCheck,
@@ -24,6 +25,8 @@ const groupIcons: Record<string, LucideIcon> = {
   chat: MessageSquare,
   "privacy-and-pricing": ShieldCheck,
 }
+
+const docsFaqHref = "/docs/reference/faq"
 
 function isExternal(href: string) {
   return href.startsWith("http") || href.startsWith("mailto:")
@@ -146,7 +149,7 @@ export function FaqPage() {
   return (
     <main id="main" className="mx-auto w-full max-w-[1600px] px-4 py-4 sm:px-6">
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <aside className="lg:sticky lg:top-20">
+        <aside className="hidden lg:sticky lg:top-20 lg:block">
           <nav
             aria-label="FAQ sections"
             className="vault-panel px-4 py-4 sm:px-5"
@@ -174,7 +177,14 @@ export function FaqPage() {
                 )
               })}
             </ul>
-            <div className="mt-4 border-t border-border/60 pt-4">
+            <div className="mt-4 grid gap-3 border-t border-border/60 pt-4">
+              <Link
+                href={docsFaqHref}
+                className="flex items-center gap-2 text-xs font-medium text-[var(--bladevault-title)] transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:outline-none"
+              >
+                <LifeBuoy aria-hidden="true" className="size-4" />
+                Troubleshooting FAQ
+              </Link>
               <Link
                 href="/docs"
                 className="flex items-center gap-2 text-xs font-medium text-[var(--bladevault-title)] transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:outline-none"
@@ -207,6 +217,27 @@ export function FaqPage() {
               <li className="vault-chip">Local-first</li>
               <li className="vault-chip">Free · MIT</li>
             </ul>
+            <nav aria-label="FAQ sections" className="mt-6 lg:hidden">
+              <ul className="flex flex-wrap gap-2">
+                {faqGroups.map((group) => {
+                  const Icon = groupIcons[group.id] ?? ShieldCheck
+                  return (
+                    <li key={group.id}>
+                      <Link
+                        href={`#${group.id}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-[var(--bladevault-gold)] hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:outline-none"
+                      >
+                        <Icon
+                          aria-hidden="true"
+                          className="size-3.5 text-[var(--bladevault-title)]"
+                        />
+                        {group.title}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
           </header>
 
           <div className="grid gap-9 p-4 sm:p-6 xl:p-8">
@@ -216,7 +247,7 @@ export function FaqPage() {
           </div>
 
           <div className="border-t border-border/70 bg-[var(--bladevault-gold)]/[0.04] px-4 py-6 sm:px-6 xl:px-8">
-            <div className="vault-panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="vault-panel flex flex-col gap-4 p-5 xl:flex-row xl:items-center xl:justify-between">
               <div className="flex items-start gap-3">
                 <span className="vault-icon-box size-9 border-[var(--bladevault-gold)]/40 bg-[var(--bladevault-gold)]/10">
                   <Mail aria-hidden="true" className="size-4" />
@@ -226,12 +257,12 @@ export function FaqPage() {
                     Still have a question?
                   </p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    Send it to support, or search the guides for the exact
-                    setting.
+                    Send it to support, check the troubleshooting FAQ in the
+                    docs, or search the guides for the exact setting.
                   </p>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 xl:shrink-0 xl:flex-nowrap">
                 <a
                   href="mailto:support@bladevault.pro"
                   className="vault-action"
@@ -239,6 +270,10 @@ export function FaqPage() {
                   <Mail aria-hidden="true" className="size-4" />
                   Email support
                 </a>
+                <Link href={docsFaqHref} className="vault-action">
+                  <LifeBuoy aria-hidden="true" className="size-4" />
+                  Troubleshooting FAQ
+                </Link>
                 <Link href="/docs" className="vault-action">
                   <BookOpen aria-hidden="true" className="size-4" />
                   Open the docs
