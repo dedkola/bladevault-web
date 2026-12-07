@@ -51,12 +51,23 @@ function legacyDocsRedirects() {
 
   const nav = JSON.parse(fs.readFileSync(NAV_FILE, "utf8"))
 
-  return Object.entries(nav.redirects ?? {}).filter(
+  const redirects = Object.entries(nav.redirects ?? {}).filter(
     ([source, destination]) =>
       source.startsWith("/") &&
       source !== "/" &&
       source !== "/docs" &&
       source !== destination
+  )
+
+  // A redirect only matches its exact path, so `/guides/` 404'd while `/guides` redirected.
+  // Each legacy source also gets a trailing-slash variant.
+  return redirects.flatMap(([source, destination]) =>
+    source.endsWith("/")
+      ? [[source, destination]]
+      : [
+          [source, destination],
+          [`${source}/`, destination],
+        ]
   )
 }
 
