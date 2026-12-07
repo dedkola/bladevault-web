@@ -12,6 +12,7 @@ export const siteNavigation: readonly SiteNavigationLink[] = [
   { href: "/#everywhere", label: "Everywhere", sectionId: "everywhere" },
   { href: "/#features", label: "Features", sectionId: "features" },
   { href: "/compare", label: "Compare" },
+  { href: "/faq", label: "FAQ" },
   { href: "/docs", label: "Docs" },
   { href: "/tutorials", label: "Tutorials" },
   { href: "/whats-new", label: "What’s new" },

@@ -37,6 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: path === "/features" ? 0.8 : 0.7,
     })),
     {
+      url: absoluteUrl("/faq"),
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: absoluteUrl("/tutorials"),
       lastModified: new Date(),
       changeFrequency: "monthly",
