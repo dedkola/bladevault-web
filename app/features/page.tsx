@@ -14,7 +14,8 @@ const pageDescription =
   "Seven BladeVault features: Chat that answers questions about your collection, plus six that run in the background: a Wishlist grouped by deal, Price Drops across stores, an AI supervisor for price monitoring, one Inbox for alerts, care reminders on the Maintenance page, and achievements."
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  // Already names BladeVault, so skip the " | BladeVault" template.
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: { canonical: "/features" },
   openGraph: {

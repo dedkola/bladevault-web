@@ -9,7 +9,8 @@ const pageDescription =
   "An honest comparison of BladeVault with spreadsheets, generic inventory apps, and DIY databases for managing a knife collection."
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  // Already names BladeVault, so skip the " | BladeVault" template.
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: {
     canonical: "/compare",

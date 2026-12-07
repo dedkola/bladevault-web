@@ -35,15 +35,17 @@ export async function generateMetadata({
   const feature = getFeature(slug)
   if (!feature) return {}
 
-  const title = `${feature.title}: ${feature.promise}`
+  const title = feature.metaTitle
+  // The " | BladeVault" template only applies to <title>, so social cards add it here.
+  const socialTitle = `${title} | ${siteConfig.name}`
   const url = featureHref(feature.slug)
 
   return {
     title,
     description: feature.intro,
     alternates: { canonical: url },
-    openGraph: { title, description: feature.intro, url },
-    twitter: { title, description: feature.intro },
+    openGraph: { title: socialTitle, description: feature.intro, url },
+    twitter: { title: socialTitle, description: feature.intro },
   }
 }
 
