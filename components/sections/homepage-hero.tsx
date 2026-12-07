@@ -60,11 +60,12 @@ export function HomepageHero() {
           </div>
 
           <div>
+            {/* The first sentence names the product on its own, so search
+                engines and AI answers can quote it as is. */}
             <p className={cn(styles.heroSub, hero.sub)}>
-              Paste a link and BladeVault fills in the record. Then it keeps
-              watching prices, care, and backups, and in Chat you can ask
-              anything about your knives and get answers built from your own
-              records.
+              {siteConfig.summary} Paste a link and it fills in the record, then
+              keeps watching prices, care, and backups. In Chat, ask anything
+              about your knives and get answers from your own records.
             </p>
             <HeroDownload />
             <div

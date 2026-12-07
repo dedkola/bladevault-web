@@ -77,8 +77,12 @@ export const siteConfig = {
   releaseVersion: latestRelease.version,
   shortName: "BladeVault",
   defaultTitle: "BladeVault",
+  alternateName: "Blade Vault",
   description:
-    "BladeVault is a local-first knife collection manager with an AI Chat that answers questions about your own collection, a Wishlist grouped by deal and price vs regular, automatic product-page scraping, Studio, Collection pulse, dated Markdown notes, care reminders, a collection activity map, AI access through MCP for Claude, Codex, and other clients, optional audited writes, app lock, native desktop apps for macOS, Windows, and Linux, and self-hosted browser access on iPad and iPhone.",
+    "BladeVault is a free, open-source app for your knife collection: track prices, care reminders and Wishlist price drops. For Mac, Windows and Linux.",
+  /** The self-contained sentence the homepage hero and /llms.txt open with. */
+  summary:
+    "BladeVault is a free, local-first app for tracking your knife collection on Mac, Windows and Linux.",
   category: "software",
   locale: "en_US",
   url: siteUrl,

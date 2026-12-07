@@ -13,13 +13,14 @@ import { absoluteUrl, siteConfig } from "@/lib/site"
 
 export const dynamic = "force-static"
 
+// The title starts with the name and the description opens with a plain
+// "BladeVault is…" sentence, so search results and AI answers can quote them.
 const pageTitle =
-  "AI Chat, Wishlist deals, Price Drops, care reminders, and a local-first knife vault | BladeVault"
-const pageDescription =
-  "Ask BladeVault about your knives, prices, and care in the new AI Chat, with answers built from your own records. Paste a product URL and let BladeVault fill the record. See which knives on your Wishlist are on sale with price vs regular, a 90-day range and a 30-day trend, watch store prices and restocks with Price Drops and an optional AI supervisor, get alerts in one Inbox, keep dated notes, care reminders, and history for every knife, back up to your own Google Drive or Dropbox, connect Claude or Codex through MCP to add knives with photos, and run it on macOS, Windows, or Linux, or self-host it for iPad and iPhone."
+  "BladeVault: free knife collection app for Mac, Windows & Linux"
+const pageDescription = siteConfig.description
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: {
     canonical: "/",
@@ -49,7 +50,9 @@ export default function Page() {
         "@type": "WebSite",
         "@id": `${absoluteUrl("/")}#website`,
         url: absoluteUrl("/"),
+        // Google picks the site name shown in results from these two fields.
         name: siteConfig.name,
+        alternateName: [siteConfig.alternateName],
         description: pageDescription,
         inLanguage: "en-US",
       },
@@ -57,6 +60,7 @@ export default function Page() {
         "@type": "Organization",
         "@id": `${absoluteUrl("/")}#organization`,
         name: siteConfig.name,
+        alternateName: siteConfig.alternateName,
         url: absoluteUrl("/"),
         logo: absoluteUrl("/icon-512.png"),
         sameAs: [siteConfig.githubUrl],
@@ -65,8 +69,16 @@ export default function Page() {
         "@type": "SoftwareApplication",
         "@id": `${absoluteUrl("/")}#software`,
         name: siteConfig.name,
+        alternateName: siteConfig.alternateName,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "macOS, Windows, Linux",
+        softwareVersion: siteConfig.releaseVersion.replace(/^v/, ""),
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        license: "https://opensource.org/licenses/MIT",
         url: absoluteUrl("/"),
         image: absoluteUrl("/opengraph-image"),
         screenshot: siteConfig.screenshotPaths.map((path) => absoluteUrl(path)),
