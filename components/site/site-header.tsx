@@ -74,14 +74,14 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center justify-center gap-2 text-[13px] whitespace-nowrap lg:flex xl:gap-8 xl:text-sm"
+          className="hidden items-center justify-center gap-2.5 text-[13px] whitespace-nowrap lg:flex xl:gap-6 xl:text-sm 2xl:gap-8"
         >
           {siteNavigation.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={currentLocation(link)}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-[var(--bladevault-title)] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none aria-[current]:text-[var(--bladevault-title)] aria-[current]:underline aria-[current]:decoration-[var(--bladevault-gold)] aria-[current]:underline-offset-8"
+              className="font-medium text-muted-foreground transition-colors hover:text-[var(--bladevault-title)] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none aria-[current]:text-[var(--bladevault-title)] aria-[current]:underline aria-[current]:decoration-[var(--bladevault-gold)] aria-[current]:underline-offset-8"
             >
               {link.label}
             </Link>
