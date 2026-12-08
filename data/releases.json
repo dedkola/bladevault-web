@@ -1,5 +1,14 @@
 [
   {
+    "version": "v2.7.2",
+    "date": "2026-12-08",
+    "changes": [
+      "Choose the currency your collection is shown in under Settings → Preferences; prices and totals in Collection, Insights and knife pages use it without converting anything, while price monitoring stays in USD.",
+      "Collection cards show a filled heart again for knives on your Wishlist, instead of a \"Wishlist\" label.",
+      "Link bladevault.pro first and refresh stale feature notes."
+    ]
+  },
+  {
     "version": "v2.7.1",
     "date": "2026-12-07",
     "changes": [
