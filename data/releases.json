@@ -1,5 +1,13 @@
 [
   {
+    "version": "v2.7.3",
+    "date": "2026-12-09",
+    "changes": [
+      "The Collection count in the sidebar includes wishlist items when they are shown in the collection.",
+      "Price monitoring can now check your Wishlist plus knives you choose from your collection; chosen knives notify only about a super sale or their target price. **Behaviour change for existing \"Selected knives\" users:** the Wishlist is added to their monitored knives, and chosen knives that are not on the Wishlist switch to super-sale/target-price alerts only."
+    ]
+  },
+  {
     "version": "v2.7.2",
     "date": "2026-12-08",
     "changes": [
