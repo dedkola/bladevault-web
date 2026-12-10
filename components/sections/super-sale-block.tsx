@@ -142,7 +142,7 @@ export function SuperSaleBlock() {
           <li>Settings &rarr; Price monitoring &rarr; What to monitor</li>
           <li>Wishlist only (default)</li>
           <li>Everything, Wishlist first</li>
-          <li>Selected knives</li>
+          <li>Wishlist + selected knives</li>
           <li>Other stores look for the rest too</li>
           <li>Prices and charts still land on Price Drops</li>
         </ul>

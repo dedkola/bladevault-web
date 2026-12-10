@@ -91,7 +91,7 @@ export const faqGroups: readonly FaqGroup[] = [
           "Every store is checked independently, so a slow store never holds up a fast one. Failed checks retry with increasing delays, and a store that answers slowly or shows a bot check is slowed down or paused instead of being hammered. Each store keeps its own history, so the price chart shows the real movement per store.",
         ],
         bullets: [
-          "What gets checked is one setting: Wishlist only (the default), Everything with the Wishlist first, or Selected knives.",
+          "What gets checked is one setting: Wishlist only (the default), Everything with the Wishlist first, or the Wishlist plus selected knives.",
           "A change is counted once it passes your Minimum change, 5% by default, so currency conversions and tiny wobbles stay out of the way.",
           "A knife can have up to 10 store sources, including its original product link and other stores you add.",
         ],
@@ -127,7 +127,7 @@ export const faqGroups: readonly FaqGroup[] = [
           "The Wishlist is a curated list of knives you plan to buy, grouped by how good today’s price is. It uses the same monitored prices, and it is the default scope for scheduled checks, so a knife on the Wishlist is watched first. It answers: which knife I want is actually a deal right now?",
         ],
         bullets: [
-          "A knife can be in your collection without being on the Wishlist. Monitoring can still cover it with Everything or Selected knives.",
+          "A knife can be in your collection without being on the Wishlist. Monitoring can still cover it with Everything or Wishlist + selected knives.",
           "The Wishlist shows the best price against the regular price, the 90-day range, and a 30-day trend, plus the three best deals.",
           "Removing a knife from the Wishlist never deletes the knife or its price history.",
         ],
@@ -146,7 +146,7 @@ export const faqGroups: readonly FaqGroup[] = [
         lead: "Yes. Set What to monitor to Everything, Wishlist first.",
         paragraphs: [
           "Wishlist only is the default, not a limit. With Everything, Wishlist first, Wishlist links are checked first at each store, then the rest of the collection at most once a day after them.",
-          "The rest of the collection is quieter on purpose: it notifies you only about a super sale, 50% below the regular price by default, or a drop to that knife’s target price. Smaller drops, increases, and stock changes stay out of your Inbox. The super-sale threshold and other options are under Settings → Notifications → Rest of the collection.",
+          "The rest of the collection is quieter on purpose: it notifies you only about a super sale, 50% below the regular price by default, or a drop to that knife’s target price. Smaller drops, increases, and stock changes stay out of your Inbox. The super-sale threshold and other options are under Settings → Notifications → Knives off the Wishlist.",
         ],
         links: [
           {
@@ -158,10 +158,10 @@ export const faqGroups: readonly FaqGroup[] = [
       {
         id: "monitor-selected-knives",
         question:
-          "Can I monitor prices only for selected knives that aren’t on my wishlist?",
-        lead: "Yes. Choose Selected knives under What to monitor and pick the knives you want.",
+          "Can I monitor prices for selected knives that aren’t on my wishlist?",
+        lead: "Yes. Choose Wishlist + selected knives under What to monitor and pick the knives you want.",
         paragraphs: [
-          "Selected knives are checked without being on the Wishlist. You can also control a single knife from its Market tab → Manage sources with Auto, Always monitor, or Never monitor.",
+          "The Wishlist is always checked too, and chosen knives are checked as often as the Wishlist without being on it. Like the rest of the collection, chosen knives off the Wishlist notify only about a super sale or their target price. You can also control a single knife from its Market tab → Manage sources with Auto, Always monitor, or Never monitor.",
           "A monitored knife needs a product link, not a stored regular price. Without a regular price there is simply nothing to compare the store price against.",
         ],
         links: [
