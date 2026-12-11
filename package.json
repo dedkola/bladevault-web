@@ -55,7 +55,7 @@
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "shadcn": "^4.23.1",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.171.1"
