@@ -48,6 +48,7 @@ export default function VideoTutorialsPage() {
         name: tutorial.title,
         description: tutorial.description,
         thumbnailUrl: youtubeThumbnailUrl(tutorial.id),
+        uploadDate: tutorial.uploadDate,
         embedUrl: youtubeEmbedUrl(tutorial.id),
         url: youtubeWatchUrl(tutorial.id),
       },
