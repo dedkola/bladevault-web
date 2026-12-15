@@ -1,5 +1,19 @@
 [
   {
+    "version": "v2.7.4",
+    "date": "2026-12-15",
+    "changes": [
+      "New Bench style: search your knives on the left and see the open knife next to its market prices, with a divider you can drag.",
+      "Stop monitoring a knife's prices right from Price Drops, and see every knife that isn't monitored, with the reason, in the new Not monitored tab.",
+      "The Add knife button in every style now has a menu for adding from a product link, batch scraping links or entering a knife manually; it replaces the Import button in Bench, Atrium and Ledger.",
+      "Settings → Maintenance shows the per-knife intervals section only when a knife has its own intervals.",
+      "Removed the Shelf style; if it was your chosen style, BladeVault now opens in Classic.",
+      "On Windows, installing an update now shows a progress window. If you open BladeVault while the update installs, it asks you to wait instead of failing to start.",
+      "Focus rings are no longer cut off and are easier to see in Field and Espresso, and pressing Tab now scrolls a half-hidden tab, filter or photo fully into view.",
+      "Keyboard focus rings are now easy to see in Classic light, Lumen, Atrium, Bench, Field and Espresso, on collection gallery cards, and in the Alloy header."
+    ]
+  },
+  {
     "version": "v2.7.3",
     "date": "2026-12-09",
     "changes": [

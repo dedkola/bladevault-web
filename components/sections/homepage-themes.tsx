@@ -57,40 +57,41 @@ type ThemeStyle = {
 // the Settings swatches), so the preview matches what users will see.
 const themes: ThemeStyle[] = [
   {
-    id: "shelf",
-    name: "Shelf",
-    note: "Collector's catalogue, oxblood and serif",
+    id: "bench",
+    name: "Bench",
+    note: "Search, the open knife and its market on one screen",
     isNew: true,
-    radius: "4px",
-    pill: "99px",
+    fixedMode: "light",
+    radius: "8px",
+    pill: "6px",
     palettes: {
       light: {
-        bg: "#f5f3ef",
-        card: "#fbfaf8",
-        ink: "#1b1715",
-        muted: "#766c65",
-        line: "#e3ded6",
-        side: "#f5f3ef",
-        sideInk: "#1b1715",
-        sideMuted: "#766c65",
-        accent: "#8c1d2e",
-        accentFill: "linear-gradient(135deg, #b0384a, #8c1d2e 55%, #5e1220)",
-        accentInk: "#fbf6f1",
-        plate: "#ffffff",
+        bg: "#ffffff",
+        card: "#ffffff",
+        ink: "#18181b",
+        muted: "#737373",
+        line: "#ebebeb",
+        side: "#ffffff",
+        sideInk: "#18181b",
+        sideMuted: "#737373",
+        accent: "#f6821f",
+        accentFill: "#f6821f",
+        accentInk: "#ffffff",
+        plate: "#f5f5f5",
       },
       dark: {
-        bg: "#141211",
-        card: "#1b1817",
-        ink: "#f0ebe4",
-        muted: "#a3978e",
-        line: "#2d2826",
-        side: "#141211",
-        sideInk: "#f0ebe4",
-        sideMuted: "#a3978e",
-        accent: "#e07c8a",
-        accentFill: "linear-gradient(135deg, #f0a1ac, #e07c8a 55%, #b8566a)",
-        accentInk: "#1f0b0f",
-        plate: "#f6f3ee",
+        bg: "#ffffff",
+        card: "#ffffff",
+        ink: "#18181b",
+        muted: "#737373",
+        line: "#ebebeb",
+        side: "#ffffff",
+        sideInk: "#18181b",
+        sideMuted: "#737373",
+        accent: "#f6821f",
+        accentFill: "#f6821f",
+        accentInk: "#ffffff",
+        plate: "#f5f5f5",
       },
     },
   },
@@ -713,7 +714,7 @@ export function ThemesPanel() {
             <span>{active.name}</span>
           </div>
 
-          {active.id === "shelf" || active.id === "ledger" ? (
+          {active.id === "ledger" ? (
             <div className={styles.masthead} aria-hidden="true">
               <span className={styles.mastBrand}>
                 <span className={styles.brandMark} />
@@ -729,9 +730,6 @@ export function ThemesPanel() {
                   </span>
                 ))}
               </span>
-              {active.id === "shelf" ? (
-                <span className={styles.mastKbd}>&#8984;K</span>
-              ) : null}
             </div>
           ) : null}
 
