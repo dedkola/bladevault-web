@@ -146,7 +146,7 @@ export function HomepageFeatures() {
         <p className={styles.sectionIntro}>
           The daily workflows around the record: finding, comparing, cleaning
           up, and keeping it local. Plus twelve styles to see it all in, from
-          Shelf and Ledger to Atrium and Forge.
+          the new Bench to Ledger, Atrium and Forge.
         </p>
       </div>
 

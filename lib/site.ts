@@ -143,7 +143,7 @@ export const siteConfig = {
     "Metric, imperial, or dual measurement display",
     "Studio visual library with Knife of the day, focus mode, quick look, and a split-flap showcase mode",
     "Collection pulse analytics with drill-down links and print",
-    "Twelve theme styles: Shelf, Ledger, Atrium, Forge, Titanium, Field, Lumen, Espresso, Phosphor, Classic, Modern, and Alloy",
+    "Twelve theme styles: Bench, Ledger, Atrium, Forge, Titanium, Field, Lumen, Espresso, Phosphor, Classic, Modern, and Alloy",
     "Tabbed knife inspector with Overview, Specifications, and a linked History timeline",
     "Customizable collection columns with remembered order and widths",
     "Bulk selection directly in the modern collection table",
