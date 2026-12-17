@@ -1,5 +1,12 @@
 [
   {
+    "version": "v2.7.5",
+    "date": "2026-12-17",
+    "changes": [
+      "Price checks that need a browser work again in the Docker version."
+    ]
+  },
+  {
     "version": "v2.7.4",
     "date": "2026-12-15",
     "changes": [
