@@ -1,5 +1,14 @@
 [
   {
+    "version": "v2.7.6",
+    "date": "2026-12-22",
+    "changes": [
+      "Inbox is now the second item in the navigation of every style, including Bench, with an unread count, and the first shortcut in the footer.",
+      "In the Docker version, price checks now wait when the monitoring browser cannot start instead of marking every store page as failing.",
+      "The Docker image no longer includes npm, and dependencies get security updates."
+    ]
+  },
+  {
     "version": "v2.7.5",
     "date": "2026-12-17",
     "changes": [
