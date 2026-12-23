@@ -2,20 +2,26 @@
   {
     "version": "v2.8.0",
     "date": "2026-12-23",
+    "major": true,
+    "announcement": {
+      "title": "Carry log and a smarter Wishlist in BladeVault 2.8.",
+      "body": "Log what you carry with one tap, plan an order from one store, and hear if a knife gets cheaper than you paid."
+    },
+    "highlights": [
+      "Carry log",
+      "One-store order",
+      "Price paid alerts"
+    ],
     "changes": [
-      "Record what you paid for a knife without losing its regular price, see what you saved, and get an alert if a store drops below your price within 30 days of buying.",
-      "The Wishlist now starts with what changed since your last visit: price drops, price rises, knives back in stock and knives that sold out.",
-      "Log the knives you carry with one tap, then see your most carried knives, cost per carry and knives resting for 90 days on Insights.",
+      "Carry log: log the knives you carry with one tap. Insights gives every knife its own lane, with its care on the same line, and you can add or remove days by clicking or dragging.",
+      "Price paid: record what you paid for a knife without losing its regular price, see what you saved, and get an alert if a store drops below your price within 30 days of buying.",
+      "The Wishlist opens with your best deals, then the summary and what changed since your last visit: price drops, price rises, knives back in stock and knives that sold out.",
       "Choose a store on the Wishlist to see which of your knives it has in stock, what they cost together, and how much more that is than buying each one at its best price.",
-      "Pages now make better use of large and 4K screens, with bigger collection cards and Compare photos, and more columns in Wishlist, Price Drops, History and Studio.",
-      "Cost per carry now uses the price you paid for a knife, and the carry calendar fits large screens.",
-      "Wishlist rows now show specs, versions you already own and the cheapest stores with how old each price is, and a price its store no longer shows stops counting as the best price.",
+      "Wishlist rows now show specs, versions you already own and the cheapest stores with how old each price is. A price its store no longer shows stops counting as the best price.",
+      "Pages make better use of large and 4K screens, with bigger collection cards and Compare photos, and more columns in Wishlist, Price Drops, History and Studio.",
       "Price charts for knives whose price has not changed are now green like the other charts, instead of grey.",
-      "The Wishlist now opens with your best deals, followed by the summary and recent price changes.",
-      "The Carry log on Insights now gives every knife its own lane, with its care on the same line, and you can add or remove days by clicking or dragging.",
-      "Price checks no longer slow down at stores where AI reviews the pages, and Other stores repeats searches that find nothing less often, so links are checked sooner.",
-      "The selected day and today are now easy to read in date pickers in every style.",
-      "Agent guidance: stop asking again before a requested push or PR."
+      "Price checks no longer slow down at stores where AI reviews the pages. When Other stores finds nothing, it waits longer before searching again, so links are checked sooner.",
+      "The selected day and today are now easy to read in date pickers in every style."
     ]
   },
   {

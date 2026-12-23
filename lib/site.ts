@@ -135,7 +135,10 @@ export const siteConfig = {
   featureList: [
     "AI Chat that answers questions about your collection, prices, and care with knife cards and price tables, using any OpenAI-compatible or local model",
     "Model and reasoning level (Off, Low, Medium, High) chosen per chat",
-    "Wishlist grouped by deal, with price vs regular, a 90-day range, and a 30-day trend",
+    "Wishlist that opens with the best deals and what changed since the last visit, with price vs regular, a 90-day range, and a price chart since tracking began",
+    "One-store orders: what a store has from the Wishlist, the total, and the difference from the best prices",
+    "Price paid kept apart from the regular price, with an alert when a store sells the knife for less within 30 days of buying",
+    "Carry log with one-tap logging and a lane for every carried knife, with its care on the same line",
     "Automatic product-page scraping with editable specs and image review",
     "Saved-page import and a BladeVault browser for bot-protected product pages",
     "Dated personal notes with Markdown formatting and photos on every knife",

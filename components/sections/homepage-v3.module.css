@@ -790,6 +790,10 @@
   align-self: stretch;
 }
 
+.carryWindow {
+  padding: clamp(14px, 2vw, 20px);
+}
+
 .journalSide {
   display: grid;
   min-width: 0;

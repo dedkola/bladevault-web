@@ -75,10 +75,6 @@
   letter-spacing: -0.04em;
 }
 
-.moreCards {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
 .indexHead {
   display: grid;
   gap: 10px;
@@ -100,43 +96,16 @@
   line-height: 1.65;
 }
 
-.indexCards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-/* Chat leads the index across the full row; the six others fill two rows. */
-ul.indexCards li:first-child {
-  grid-column: 1 / -1;
-}
-
-.moreCards {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-ul.moreCards li:first-child {
-  grid-column: auto;
-}
-
-@media (max-width: 1320px) {
-  .moreCards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* The seven other features: one row on wide screens. In narrower grids the
+   first card takes two columns, so the rows come out even. */
+@media (min-width: 1321px) {
+  ul.moreCards {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 700px) {
-  .moreCards,
-  .indexCards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .moreCards,
-  .indexCards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  ul.indexCards li:first-child {
-    grid-column: auto;
+@media (min-width: 481px) and (max-width: 1320px) {
+  .moreCards li:first-child {
+    grid-column: span 2;
   }
 }

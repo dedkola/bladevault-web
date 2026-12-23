@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 import hero from "@/components/sections/homepage-hero.module.css"
+import { carryLanes, carryRunStyle } from "@/components/sections/carry-lanes"
 import { featureHref, type Feature, type FeatureTone } from "@/lib/features"
 import { cn } from "@/lib/utils"
 
@@ -10,11 +11,14 @@ export const featureToneClass: Record<FeatureTone, string> = {
   chat: hero.toneChat,
   wishlist: hero.toneWishlist,
   drop: hero.toneDrop,
+  carry: hero.toneCarry,
   inbox: hero.toneInbox,
   ai: hero.toneAi,
   care: hero.toneCare,
   achievements: hero.toneAchievements,
 }
+
+const tagClass = { new: hero.tagNew, updated: hero.tagUpdated } as const
 
 const barHeights = [30, 55, 40, 90, 35, 60, 25]
 
@@ -31,7 +35,7 @@ export function FeatureCard({ feature, onOpen, className }: FeatureCardProps) {
     tone,
     icon: Icon,
     tag,
-    isNew,
+    status,
     title,
     detail,
     cta,
@@ -59,15 +63,18 @@ export function FeatureCard({ feature, onOpen, className }: FeatureCardProps) {
       href={featureHref(slug)}
       onClick={onOpen ? handleClick : undefined}
       aria-haspopup={onOpen ? "dialog" : undefined}
-      className={cn(hero.card, featureToneClass[tone], className)}
+      className={cn(
+        hero.card,
+        featureToneClass[tone],
+        status === "new" && hero.cardNew,
+        className
+      )}
     >
       <span className={hero.cardTop}>
         <span className={hero.cardIcon} aria-hidden="true">
           <Icon />
         </span>
-        <span className={isNew ? `${hero.tag} ${hero.tagNew}` : hero.tag}>
-          {tag}
-        </span>
+        <span className={cn(hero.tag, status && tagClass[status])}>{tag}</span>
       </span>
       <strong className={hero.cardTitle}>{title}</strong>
       <span className={hero.cardDetail}>{detail}</span>
@@ -90,6 +97,23 @@ export function FeatureCard({ feature, onOpen, className }: FeatureCardProps) {
                 data-hot={index === 3 || undefined}
                 style={{ "--h": `${height}%` } as CSSProperties}
               />
+            ))}
+          </span>
+        )}
+        {visual === "lanes" && (
+          <span className={hero.lanes}>
+            {carryLanes.slice(0, 3).map((lane) => (
+              <span key={lane.knife}>
+                {lane.runs.map(([from, to]) => (
+                  <i
+                    key={from}
+                    style={{
+                      ...carryRunStyle(from, to),
+                      background: lane.color,
+                    }}
+                  />
+                ))}
+              </span>
             ))}
           </span>
         )}

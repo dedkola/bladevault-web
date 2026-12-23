@@ -128,7 +128,7 @@ export const faqGroups: readonly FaqGroup[] = [
         ],
         bullets: [
           "A knife can be in your collection without being on the Wishlist. Monitoring can still cover it with Everything or Wishlist + selected knives.",
-          "The Wishlist shows the best price against the regular price, the 90-day range, and a 30-day trend, plus the three best deals.",
+          "The Wishlist shows the best price against the regular price, the 90-day range, and a price chart since tracking began. The three best deals come first, then what changed since your last visit.",
           "Removing a knife from the Wishlist never deletes the knife or its price history.",
         ],
         links: [
@@ -214,7 +214,7 @@ export const faqGroups: readonly FaqGroup[] = [
   {
     id: "wishlist-ownership",
     title: "Wishlist & ownership",
-    blurb: "Why the Wishlist behaves differently from the rest of the vault.",
+    blurb: "What counts as yours, what you paid, and what you carry.",
     items: [
       {
         id: "wishlist-not-counted",
@@ -234,6 +234,38 @@ export const faqGroups: readonly FaqGroup[] = [
             label: "Wishlist guide",
             href: "/docs/guides/wishlist#knives-you-dont-own-yet",
           },
+        ],
+      },
+      {
+        id: "cheaper-after-buying",
+        question:
+          "Will BladeVault tell me if a knife gets cheaper after I buy it?",
+        lead: "Yes, for 30 days after you buy it, if you recorded what you paid.",
+        paragraphs: [
+          "Select Bought it on the knife’s Wishlist row or page and enter the price and date. The price paid is stored apart from the regular price, which stays as it was, so later discounts are still measured correctly.",
+          "You get a message when a price drop or a restock puts the knife at least 3% below what you paid, in the same currency. It is one message per knife, and another only if the price goes lower still.",
+        ],
+        links: [
+          {
+            label: "Price Drops guide",
+            href: "/docs/guides/price-drops#cheaper-than-you-paid",
+          },
+        ],
+      },
+      {
+        id: "log-a-carry",
+        question: "How do I log which knife I carried?",
+        lead: "Open the knife and select Carry today.",
+        paragraphs: [
+          "Tap it again to undo, or use the arrow beside it to add a past day. Knife of the day in Studio has the same button. Insights then shows a lane for every carried knife, with its care on the same line.",
+          "Carries are part of your vault and its backups. They don’t appear in History, and wishlist-only and sold knives don’t have the button.",
+        ],
+        links: [
+          {
+            label: "Insights guide",
+            href: "/docs/guides/insights#log-what-you-carry",
+          },
+          { label: "Feature tour", href: "/features/carry-log" },
         ],
       },
     ],

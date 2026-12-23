@@ -71,6 +71,10 @@
 }
 
 @media (max-width: 480px) {
+  .badge {
+    display: none;
+  }
+
   .tab {
     padding: 0 12px;
     font-size: 12px;
@@ -78,6 +82,16 @@
 
   .tab svg {
     display: none;
+  }
+
+  /* Four tabs make two even rows, with room for the icons. */
+  .tabs:has(.tab:nth-child(4)) .tab {
+    flex-basis: 40%;
+    font-size: 13px;
+  }
+
+  .tabs:has(.tab:nth-child(4)) .tab svg {
+    display: block;
   }
 }
 

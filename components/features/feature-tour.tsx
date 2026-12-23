@@ -67,10 +67,10 @@ export function FeatureTour({ slug, titleAs: Title = "h2" }: FeatureTourProps) {
         </span>
         <div className={styles.headCopy}>
           <p className={styles.kicker}>
-            {feature.isNew && <span className={base.newBadge}>New</span>}
-            {feature.slug === "chat"
-              ? "Ask when you need it"
-              : "Runs in the background"}
+            {feature.status === "new" && (
+              <span className={base.newBadge}>New</span>
+            )}
+            {feature.kicker ?? "Runs in the background"}
             <span aria-hidden="true">&middot;</span>
             <Link href={featureReleaseHref(feature)}>
               Since {feature.since.replace(/^v/, "")}

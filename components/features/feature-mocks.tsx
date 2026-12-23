@@ -23,6 +23,7 @@ import {
   Wrench,
 } from "lucide-react"
 
+import { CarryLogMock } from "@/components/sections/carry-log-mock"
 import { KnifePhoto } from "@/components/sections/knife-photo"
 
 import styles from "./feature-mocks.module.css"
@@ -117,19 +118,19 @@ function ChatMock() {
 
 /* ---------- Wishlist ---------- */
 
+const wishDeals = [
+  ["raccoon", "Best deal right now", "$94.50", -30],
+  ["military", "2nd best deal", "$220.50", -25],
+  ["miniElementum", "3rd best deal", "$41.60", -20],
+] as const
+
 const wishGroups = [
   {
-    name: "Best deals",
+    name: "On sale now",
     tone: "good",
     rows: [
       ["raccoon", "Vosteed Raccoon TiSlim", "$94.50", "$135", -30, 8, "down"],
       ["military", "Spyderco Military 2", "$220.50", "$294", -25, 4, "down"],
-    ],
-  },
-  {
-    name: "On sale",
-    tone: "sale",
-    rows: [
       [
         "miniElementum",
         "CIVIVI Mini Elementum",
@@ -142,7 +143,7 @@ const wishGroups = [
     ],
   },
   {
-    name: "Watching",
+    name: "Regular price",
     tone: "watch",
     rows: [["bugout", "Benchmade Bugout", "$180", "$180", 0, 70, "up"]],
   },
@@ -162,9 +163,23 @@ function WishlistMock() {
         <span className={styles.muted}>
           <Bell aria-hidden="true" /> 38 of 38 watched
         </span>
+        <span className={styles.pill} {...region(4)}>
+          <Store aria-hidden="true" /> SMKW · 3 knives · $356.60
+        </span>
         <span className={styles.primaryButton} {...region(1)}>
           <Plus aria-hidden="true" /> Add to wishlist
         </span>
+      </div>
+      <div className={styles.wishDeals} {...region(2)}>
+        {wishDeals.map(([photo, rank, price, off]) => (
+          <span key={photo}>
+            <KnifePhoto id={photo} className={styles.wishPhoto} sizes="120px" />
+            <small>{rank}</small>
+            <b>
+              {price} <em>{off}%</em>
+            </b>
+          </span>
+        ))}
       </div>
       {wishGroups.map((group) => (
         <div key={group.name} className={styles.group}>
@@ -199,7 +214,7 @@ function WishlistMock() {
               >
                 <path d={trendPaths[trend]} />
               </svg>
-              <span className={styles.rowActions} {...region(4)}>
+              <span className={styles.rowActions}>
                 <span>Market</span>
                 <TrendingDown aria-hidden="true" />
               </span>
@@ -632,6 +647,7 @@ const mocks: Record<string, () => ReactNode> = {
   chat: ChatMock,
   wishlist: WishlistMock,
   "price-drops": PriceDropsMock,
+  "carry-log": () => <CarryLogMock withButton />,
   "ai-supervisor": SupervisorMock,
   inbox: InboxMock,
   maintenance: MaintenanceMock,
