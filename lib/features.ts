@@ -1,4 +1,5 @@
 import {
+  Footprints,
   Heart,
   Inbox,
   MessageSquare,
@@ -11,13 +12,20 @@ import {
 
 import { releaseAnchor } from "@/lib/navigation"
 
-// The features on the homepage rail: Chat, then the six that run in the
-// background. Each one opens a tour popup on the homepage and has its own page
+// The features on the homepage rail: Chat, the Carry log, and the six that run
+// in the background. Each one opens a tour popup on the homepage and has its own page
 // at /features/<slug>. Copy stays within what the release notes and docs say
 // the app does.
 
 export type FeatureTone =
-  "chat" | "wishlist" | "drop" | "inbox" | "ai" | "care" | "achievements"
+  | "chat"
+  | "wishlist"
+  | "drop"
+  | "carry"
+  | "ai"
+  | "inbox"
+  | "care"
+  | "achievements"
 
 export type FeatureStep = {
   title: string
@@ -34,13 +42,16 @@ export type Feature = {
   tone: FeatureTone
   icon: LucideIcon
   tag: string
-  isNew?: boolean
+  /** Set for the current release only: "new" also marks the tour. */
+  status?: "new" | "updated"
   title: string
   /** Short copy on the homepage card. */
   detail: string
   cta: string
   stats?: [label: string, value: string][]
-  visual?: "spark" | "bars"
+  visual?: "spark" | "bars" | "lanes"
+  /** Short line above the tour title. */
+  kicker?: string
   /** One-line promise at the top of the tour. */
   promise: string
   /** Search-result title, before " | BladeVault". Keep it under 48 characters. */
@@ -61,8 +72,7 @@ export const features: readonly Feature[] = [
     slug: "chat",
     tone: "chat",
     icon: MessageSquare,
-    tag: "New in 2.6",
-    isNew: true,
+    tag: "2.6",
     title: "Chat",
     detail:
       "Ask about your knives, prices and care in plain words. Answers come with the knife cards and price tables behind them.",
@@ -71,6 +81,7 @@ export const features: readonly Feature[] = [
       ["Read tools", "12"],
       ["Reasoning", "4 levels"],
     ],
+    kicker: "Ask when you need it",
     promise: "Ask your collection a question, get an answer you can check.",
     metaTitle: "AI Chat for your knife collection",
     intro:
@@ -107,11 +118,11 @@ export const features: readonly Feature[] = [
     slug: "wishlist",
     tone: "wishlist",
     icon: Heart,
-    tag: "New",
-    isNew: true,
+    tag: "Updated in 2.8",
+    status: "updated",
     title: "Wishlist",
     detail:
-      "Grouped by deal, with price vs regular, a 90-day range and a 30-day trend. Open any knife straight in Market or Price Drops.",
+      "Opens with your best deals and what changed since your last visit. Pick one store to plan a single order.",
     cta: "See the deals",
     stats: [
       ["Watching", "38"],
@@ -121,7 +132,7 @@ export const features: readonly Feature[] = [
     promise: "Know which knife on your list is actually a deal today.",
     metaTitle: "Knife Wishlist with deal tracking",
     intro:
-      "The Wishlist is the list of knives you plan to buy, sorted by how good the price is right now. Every row shows today's best price against the regular price, where it sits in its 90-day range, and which way it moved over 30 days. Price Drops watches the list by default.",
+      "The Wishlist is the list of knives you plan to buy, sorted by how good the price is right now. It opens with your three best deals and what changed since your last visit. Every row shows the exact version, today's best price against the regular price, the cheapest stores with the age of each price, and a price chart since tracking began. Choose one store to see what a single order would cost. Price Drops watches the list by default.",
     since: "v2.5.20",
     windowPath: "Wishlist",
     steps: [
@@ -130,22 +141,22 @@ export const features: readonly Feature[] = [
         body: "One Add to wishlist button in the header, or select knives in the Collection and send them over in one step.",
       },
       {
-        title: "Grouped by deal",
-        body: "Knives land in Best deals, On sale or Watching, so the ones below regular price float to the top.",
+        title: "Best deals first",
+        body: "Up to three best deals open the page, then what changed since your last visit. The rest is grouped: On sale now, Regular price, Above regular and Out of stock.",
       },
       {
         title: "Price in context",
-        body: "Each row shows price vs regular, the 90-day low-to-high range and a 30-day trend, so a sale reads at a glance.",
+        body: "Each row shows price vs regular, the 90-day range, the three cheapest stores with the age of each price, and a price chart since tracking began.",
       },
       {
-        title: "Jump to the market",
-        body: "Click a knife to open its Market tab, or the price button to open its details on Price Drops.",
+        title: "Order from one store",
+        body: "Choose a store to see what it has in stock, what the knives cost together, and how much that is over buying each one at its best price.",
       },
     ],
     details: [
       { value: "90 days", label: "Price range per knife" },
-      { value: "30 days", label: "Trend line per knife" },
-      { value: "1 click", label: "To Market or Price Drops" },
+      { value: "Since day one", label: "Price chart per knife" },
+      { value: "1 store", label: "Plan a single order" },
       { value: "Start page", label: "Open BladeVault on the Wishlist" },
     ],
     docsHref: "/docs/guides/wishlist",
@@ -154,17 +165,17 @@ export const features: readonly Feature[] = [
     slug: "price-drops",
     tone: "drop",
     icon: TrendingDown,
-    tag: "New",
-    isNew: true,
+    tag: "Updated in 2.8",
+    status: "updated",
     title: "Price Drops",
     detail:
-      "Brand sites plus Blade HQ, SMKW, DLT Trading, KnifeJoy and Northwest Knives, one line per store, and super-sale alerts for the rest of the collection.",
+      "One line per store, super-sale alerts for the rest of the collection, and a heads-up if a knife gets cheaper than you paid.",
     cta: "Watch a knife",
     visual: "spark",
     promise: "Every store that sells your knife, on one chart.",
     metaTitle: "Knife price drop tracker across stores",
     intro:
-      "Price Drops checks the stores that sell the knives you monitor and records every price and stock change. It checks gently, one product at a time per store, and other stores are searched for listings you did not add yourself. What to monitor is one choice: “Wishlist only” (the default), “Everything, Wishlist first”, or “Wishlist + selected knives”. With Everything, the rest of your collection is checked after the Wishlist, at most once a day; with Wishlist + selected, the knives you choose are checked as often as the Wishlist. Either way, knives off the Wishlist speak up only for a super sale or a target price. The price monitoring button in the footer pauses or resumes checks, switches between the Wishlist and the whole collection, and starts Check all.",
+      "Price Drops checks the stores that sell the knives you monitor and records every price and stock change. It checks gently, one product at a time per store, and other stores are searched for listings you did not add yourself. What to monitor is one choice: “Wishlist only” (the default), “Everything, Wishlist first”, or “Wishlist + selected knives”. With Everything, the rest of your collection is checked after the Wishlist, at most once a day; with Wishlist + selected, the knives you choose are checked as often as the Wishlist. Either way, knives off the Wishlist speak up only for a super sale or a target price. A knife you just bought is watched for 30 more days: if its price paid is recorded and a price drop or restock puts it at least 3% below that, BladeVault tells you. The price monitoring button in the footer pauses or resumes checks, switches between the Wishlist and the whole collection, and starts Check all.",
     since: "v2.6.0",
     windowPath: "Price Drops",
     steps: [
@@ -174,7 +185,7 @@ export const features: readonly Feature[] = [
       },
       {
         title: "Other stores join in",
-        body: "Blade HQ, SMKW, DLT Trading, KnifeJoy and Northwest Knives are searched for the same knife, again every day until found.",
+        body: "Blade HQ, SMKW, DLT Trading, KnifeJoy and Northwest Knives are searched for the same knife, again after 1, 2 and 4 days, then once a week until found.",
       },
       {
         title: "One line per store",
@@ -194,11 +205,54 @@ export const features: readonly Feature[] = [
     docsHref: "/docs/guides/price-drops",
   },
   {
+    slug: "carry-log",
+    tone: "carry",
+    icon: Footprints,
+    tag: "New in 2.8",
+    status: "new",
+    title: "Carry log",
+    detail:
+      "One tap logs the knife in your pocket. Insights gives each one its own lane, with its care on the same line.",
+    cta: "See what you carry",
+    visual: "lanes",
+    kicker: "One tap a day",
+    promise: "Know which knives you actually carry.",
+    metaTitle: "Knife carry log and EDC tracker",
+    intro:
+      "BladeVault knows what you own. The carry log shows what you use: one tap records the knife in your pocket, and Insights draws every carried knife on its own lane, with its sharpening, lubrication and cleaning on the same line. Carries stay in your vault and its backups.",
+    since: "v2.8.0",
+    windowPath: "Insights / Carry log",
+    steps: [
+      {
+        title: "Tap Carry today",
+        body: "The button is on every knife you own and on Knife of the day in Studio. Tap it again to undo.",
+      },
+      {
+        title: "Read the lanes",
+        body: "Each carried knife gets a lane on Insights. A bar covers every run of days, in the knife's own color.",
+      },
+      {
+        title: "See care between carries",
+        body: "Sharpening, lubrication, cleaning and repairs sit on the lane. Since sharpening counts the carries after the last one.",
+      },
+      {
+        title: "Fix a day",
+        body: "Click a day or drag across several to add or remove them. Undo takes back the last change.",
+      },
+    ],
+    details: [
+      { value: "1 tap", label: "To log today" },
+      { value: "5 weeks", label: "Or a 6-month view" },
+      { value: "Any day", label: "Add past carries later" },
+      { value: "Backed up", label: "Included with your vault" },
+    ],
+    docsHref: "/docs/guides/insights#log-what-you-carry",
+  },
+  {
     slug: "ai-supervisor",
     tone: "ai",
     icon: Sparkles,
-    tag: "New",
-    isNew: true,
+    tag: "2.5",
     title: "AI supervisor",
     detail:
       "A price-aware shopping assistant: schedules the checks, retries pages and writes the daily summary.",
@@ -240,8 +294,7 @@ export const features: readonly Feature[] = [
     slug: "inbox",
     tone: "inbox",
     icon: Inbox,
-    tag: "New",
-    isNew: true,
+    tag: "2.5",
     title: "Inbox & alerts",
     detail:
       "Price, care and system messages in one list, with a minimum change so small moves stay quiet.",
@@ -254,7 +307,7 @@ export const features: readonly Feature[] = [
     promise: "One place for everything that needs you.",
     metaTitle: "Inbox for knife price and care alerts",
     intro:
-      "Price drops and restocks, care that is due, failed backups and the supervisor's notes all arrive in one Inbox behind the bell in the header. Tabs split it by kind, and alert thresholds keep small price moves from making noise.",
+      "Price drops and restocks, care that is due, failed backups and the supervisor's notes all arrive in one Inbox behind the bell in the header. Tabs split it by kind, and alert thresholds keep small price moves from making noise. For 30 days after you buy a knife, a message marked Cheaper than you paid tells you when a store drops at least 3% below your price.",
     since: "v2.5.1",
     windowPath: "Inbox",
     steps: [
@@ -333,8 +386,7 @@ export const features: readonly Feature[] = [
     slug: "achievements",
     tone: "achievements",
     icon: Trophy,
-    tag: "New",
-    isNew: true,
+    tag: "2.5",
     title: "Achievements",
     detail:
       "100 badges in four tiers, a trophy case on Insights, and a rank from Rookie to Jedi Collector.",

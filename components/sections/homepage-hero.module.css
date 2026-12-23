@@ -12,6 +12,10 @@
   --tone: #2f7a4a;
 }
 
+.toneCarry {
+  --tone: #3d5f94;
+}
+
 .toneInbox {
   --tone: #b4561c;
 }
@@ -50,6 +54,10 @@
 
 :global(.dark) .toneDrop {
   --tone: #7fcf98;
+}
+
+:global(.dark) .toneCarry {
+  --tone: #9db8e8;
 }
 
 :global(.dark) .toneInbox {
@@ -635,7 +643,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -677,6 +685,11 @@
   transform: translateY(-3px);
 }
 
+.cardNew {
+  border-color: color-mix(in srgb, var(--tone) 70%, transparent);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--tone) 14%, transparent);
+}
+
 .cardTop {
   display: flex;
   align-items: center;
@@ -714,6 +727,11 @@
   border-color: var(--bladevault-gold);
   color: var(--bladevault-olive);
   background: var(--bladevault-gold);
+}
+
+.tagUpdated {
+  border-color: var(--bladevault-gold);
+  color: var(--hp-title);
 }
 
 .cardTitle {
@@ -770,6 +788,24 @@
 
 .bars i[data-hot] {
   background: var(--tone);
+}
+
+.lanes {
+  display: grid;
+  gap: 5px;
+}
+
+.lanes > span {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--hp-line) 32%, var(--hp-card));
+}
+
+.lanes i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 4px;
 }
 
 .stats {
@@ -877,17 +913,6 @@
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 1320px) {
-  /* Seven cards: Chat takes two columns so the rows come out even. */
-  .cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .cards li:first-child {
-    grid-column: span 2;
-  }
-}
-
 /* The headline and the intro stack. */
 @media (max-width: 1180px) {
   .head {
@@ -931,10 +956,6 @@
 @media (max-width: 480px) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cards li:first-child {
-    grid-column: auto;
   }
 
   .card {

@@ -5,6 +5,7 @@ import type { KeyboardEvent, ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 
+import base from "./homepage-v3.module.css"
 import styles from "./section-tabs.module.css"
 
 // Tabs for homepage sections that hold several former sections. Each panel
@@ -16,6 +17,8 @@ export type SectionTab = {
   label: string
   /** A rendered icon, e.g. <Wrench aria-hidden="true" />. */
   icon: ReactNode
+  /** Short tag after the label, hidden on phones. */
+  badge?: string
   content: ReactNode
 }
 
@@ -64,7 +67,7 @@ export function SectionTabs({
         aria-label={label}
         onKeyDown={onKeyDown}
       >
-        {tabs.map(({ id, label: tabLabel, icon }) => {
+        {tabs.map(({ id, label: tabLabel, icon, badge }) => {
           const selected = id === activeId
           return (
             <button
@@ -80,6 +83,9 @@ export function SectionTabs({
             >
               {icon}
               {tabLabel}
+              {badge && (
+                <span className={cn(base.newBadge, styles.badge)}>{badge}</span>
+              )}
             </button>
           )
         })}

@@ -108,6 +108,43 @@
 
 /* ---------- wishlist ---------- */
 
+.wishDeals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wishDeals > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--good) 35%, transparent);
+  border-radius: 11px;
+}
+
+.wishPhoto {
+  height: 40px;
+  padding: 3px 8px;
+  border: 0;
+}
+
+.wishDeals small {
+  color: var(--good);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.wishDeals b {
+  font-size: 14px;
+}
+
+.wishDeals em {
+  color: var(--good);
+  font-size: 11px;
+  font-style: normal;
+}
+
 .group {
   display: grid;
   gap: 4px;
@@ -134,10 +171,6 @@
 
 .groupHead[data-tone="good"] i {
   background: var(--good);
-}
-
-.groupHead[data-tone="sale"] i {
-  background: var(--bladevault-gold);
 }
 
 .groupHead b {
