@@ -1,5 +1,16 @@
 [
   {
+    "version": "v2.8.1",
+    "date": "2026-12-25",
+    "changes": [
+      "The Inbox now asks once a day which knife you are carrying, and you can answer with one tap or search for another knife.",
+      "Choose in Settings → Appearance whether new messages pop up on screen or wait quietly in the Inbox.",
+      "Activity in Insights now shows the knives you removed, and \"Bought it\" lets you put back a knife you already own without changing its added date.",
+      "Deleting a knife now keeps its specs, source link and dates in History, and its earlier activity stays on the Activity map.",
+      "Knives in the Carry log on Insights now all appear on a white background with a soft shadow."
+    ]
+  },
+  {
     "version": "v2.8.0",
     "date": "2026-12-23",
     "major": true,
