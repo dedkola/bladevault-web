@@ -30,7 +30,7 @@ export function GET() {
     `- [Documentation](${absoluteUrl("/docs")})`,
     `- [Documentation index for LLMs](${absoluteUrl("/docs/llms.txt")})`,
     `- [Release notes](${absoluteUrl("/whats-new")})`,
-    `- [BladeVault vs. the alternatives](${absoluteUrl("/compare")})`,
+    `- [Knife collection app vs. spreadsheet](${absoluteUrl("/compare")})`,
     "",
   ]
 
