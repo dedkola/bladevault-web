@@ -11,6 +11,7 @@ import { HomepageImport } from "@/components/sections/homepage-import"
 import { HomepageWishlist } from "@/components/sections/homepage-wishlist"
 import { InstallCta } from "@/components/sections/install-cta"
 import styles from "@/components/sections/homepage-v3.module.css"
+import { BackToTop } from "@/components/site/back-to-top"
 import { absoluteUrl, siteConfig } from "@/lib/site"
 
 export const dynamic = "force-static"
@@ -122,6 +123,7 @@ export default function Page() {
           </div>
         </div>
       </main>
+      <BackToTop />
     </>
   )
 }
