@@ -11,7 +11,7 @@ export const dynamic = "force-static"
 
 const pageTitle = "What BladeVault does for you"
 const pageDescription =
-  "Eight BladeVault features: Chat that answers questions about your collection, a Carry log for the knives in your pocket, plus six that run in the background: a Wishlist that opens with your best deals, Price Drops across stores, an AI supervisor for price monitoring, one Inbox for alerts, care reminders on the Maintenance page, and achievements."
+  "Eight BladeVault features: Chat that answers questions about your collection, a Carry page for the knives in your pocket, plus six that run in the background: a Wishlist that opens with your best deals, Price Drops across stores, an AI supervisor for price monitoring, one Inbox for alerts, care reminders on the Maintenance page, and achievements."
 
 export const metadata: Metadata = {
   // Already names BladeVault, so skip the " | BladeVault" template.
@@ -37,8 +37,8 @@ export default function FeaturesPage() {
           </p>
           <h1>Eight things BladeVault does for you</h1>
           <p>
-            Ask your vault anything in Chat, and log what you carry with one
-            tap. Then BladeVault keeps watching after you add a knife: prices
+            Ask your vault anything in Chat, and log every knife you carry in
+            Carry. Then BladeVault keeps watching after you add a knife: prices
             across stores, deals on your Wishlist, care that is coming due, and
             the badges your collection earns. Pick one for a tour.
           </p>

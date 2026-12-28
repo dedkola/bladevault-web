@@ -19,11 +19,11 @@ export function useActiveSection(ids: readonly string[], enabled = true) {
       })
       if (!sections.length) return
 
-      // Use the same offset as native fragment navigation below the header.
-      const offset =
-        parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0
       let current = sections[0]
       for (const section of sections) {
+        // Use the same offset as native fragment navigation below the header.
+        const offset =
+          parseFloat(getComputedStyle(section).scrollMarginTop) || 0
         if (section.getBoundingClientRect().top <= offset + 1) current = section
       }
 

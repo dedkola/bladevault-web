@@ -254,16 +254,16 @@ export const faqGroups: readonly FaqGroup[] = [
       },
       {
         id: "log-a-carry",
-        question: "How do I log which knife I carried?",
-        lead: "Open the knife and select Carry today.",
+        question: "How do I log which knives I carried?",
+        lead: "Open Carry and select every knife in your pocket.",
         paragraphs: [
-          "Tap it again to undo, or use the arrow beside it to add a past day. Knife of the day in Studio has the same button. Insights then shows a lane for every carried knife, with its care on the same line.",
-          "Carries are part of your vault and its backups. They don’t appear in History, and wishlist-only and sold knives don’t have the button.",
+          "Each tap is saved at once, and a second tap takes the knife off again. Use the arrows to open a past day. Once a day the Inbox also asks what you carry, and the question stays open until you select Done. A knife’s page and Knife of the day in Studio have a Carry today button.",
+          "Carries are part of your vault and its backups. They don’t appear in History, and wishlist-only and sold knives can’t be logged.",
         ],
         links: [
           {
-            label: "Insights guide",
-            href: "/docs/guides/insights#log-what-you-carry",
+            label: "Carry guide",
+            href: "/docs/guides/carry",
           },
           { label: "Feature tour", href: "/features/carry-log" },
         ],

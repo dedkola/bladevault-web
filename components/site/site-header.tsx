@@ -97,7 +97,10 @@ export function SiteHeader() {
             className="vault-action vault-action-primary h-10 px-3 sm:px-4"
           >
             <Download className="size-4" />
-            <span className="hidden sm:inline">Download</span>
+            {/* Twelve links leave no room for the label between lg and xl. */}
+            <span className="hidden sm:inline lg:hidden xl:inline">
+              Download
+            </span>
           </Link>
           <button
             ref={menuButtonRef}

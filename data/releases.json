@@ -1,5 +1,27 @@
 [
   {
+    "version": "v2.9.0",
+    "date": "2026-12-28",
+    "major": true,
+    "announcement": {
+      "title": "Carry gets its own page in BladeVault 2.9.",
+      "body": "Log several knives a day, open any past day, and look back over a whole year."
+    },
+    "highlights": [
+      "Carry page",
+      "Several knives a day",
+      "A year of carries"
+    ],
+    "changes": [
+      "Carry has its own page in the main navigation: log several knives a day, open any past day, and look back over 5 weeks, 6 months or a year.",
+      "The daily question in the Inbox takes several knives and stays open until you select Done. Knives you often carry together can be logged with one button.",
+      "The last 6 months are drawn as a square per day in the colors of the knives you carried. Select a knife to see only its days.",
+      "The \"What's new\" list appears again after a desktop update.",
+      "In the Bench style, going back from a knife keeps your search even when you pressed Enter right after typing it.",
+      "The documentation has a new guide about logging the knives you carry."
+    ]
+  },
+  {
     "version": "v2.8.1",
     "date": "2026-12-25",
     "changes": [

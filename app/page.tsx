@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { HomepageAi } from "@/components/sections/homepage-ai"
+import { HomepageCarry } from "@/components/sections/homepage-carry"
 import { HomepageCollection } from "@/components/sections/homepage-collection"
 import { HomepageEverywhere } from "@/components/sections/homepage-everywhere"
 import { HomepageFeatures } from "@/components/sections/homepage-features"
@@ -110,6 +111,7 @@ export default function Page() {
           <HomepageAi />
           <HomepageWishlist />
           <HomepageImport />
+          <HomepageCarry />
           <HomepageCollection />
           <HomepageEverywhere />
           <HomepageFeatures />
