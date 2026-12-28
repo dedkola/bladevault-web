@@ -1,76 +1,91 @@
-import { MousePointerClick, Rows3, Slice, Undo2 } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
+import { carryDocsHref, featureHref } from "@/lib/features"
 import { cn } from "@/lib/utils"
 
-import { CarryLogMock } from "./carry-log-mock"
-import care from "./homepage-care.module.css"
+import { CarryPageMock } from "./carry-page-mock"
+import { CarryQuestionMock } from "./carry-question-mock"
+import styles from "./homepage-carry.module.css"
 import base from "./homepage-v3.module.css"
 
 const points = [
   {
-    icon: MousePointerClick,
-    title: "One tap a day",
-    body: "Select Carry today on a knife's page or on Knife of the day in Studio. Tap again to undo, or open the calendar to add a past day.",
+    title: "Several knives a day",
+    body: "Every tap is saved at once. The daily question stays open until you select Done.",
   },
   {
-    icon: Rows3,
-    title: "A lane for every knife",
-    body: "A bar covers each run of days, in a color read from the knife's photo. Black and steel knives get a quiet color of their own.",
+    title: "Usual pairs in one tap",
+    body: "Knives you often carry together get one button. On an empty day, Same as yesterday repeats your last ones.",
   },
   {
-    icon: Slice,
     title: "Care on the same line",
-    body: "Sharpening, lubrication, cleaning and repairs sit on the knife's lane, so you can see how much it was used between sharpenings.",
+    body: "Sharpening, lubrication, cleaning and repairs sit on each knife's lane, with its carries since the last sharpening.",
   },
   {
-    icon: Undo2,
-    title: "Easy to correct",
-    body: "Click a day or drag across several to add or remove them, and undo the last change. Switch to 6 months for the longer view.",
+    title: "Six months at a glance",
+    body: "Each day is a square in the colors of its knives. Select one to open that day, or a knife to see only its days.",
   },
 ]
 
-// Carry log: a tab of the homepage "collection" section.
-export function CarryPanel() {
+export function HomepageCarry() {
   return (
-    <div className={base.journalGrid}>
-      <figure className={cn(base.window, care.preview)}>
+    <section id="carry" className={base.section}>
+      <div className={base.sectionHead}>
+        <p className={base.sectionKicker}>
+          <span className={base.sectionNum} aria-hidden="true">
+            04
+          </span>
+          Carry
+          <span className={base.newBadge}>New in 2.9</span>
+        </p>
+        <h2>Know what you really carry.</h2>
+        <p className={base.sectionIntro}>
+          Your collection says what you own. Carry says what you use: log the
+          knives in your pocket today, open any past day, and look back over a
+          whole year.
+        </p>
+      </div>
+
+      {/* The id keeps old #carry-log links working. */}
+      <figure id="carry-log" className={cn(base.window, styles.window)}>
         <div className={base.windowBar}>
           <span className={base.dots} aria-hidden="true">
             <i />
             <i />
             <i />
           </span>
-          <span>BladeVault / Insights</span>
+          <span>BladeVault / Carry</span>
           <span>Example vault</span>
         </div>
-        <div
-          role="img"
-          aria-label="BladeVault Carry log on Insights: five knives, each on its own five-week lane with bars for the days carried and marks for sharpening, cleaning and lubrication, plus total carries and carries since sharpening"
-          className={base.carryWindow}
-        >
-          <CarryLogMock />
-        </div>
+        <CarryPageMock />
+        <figcaption className="sr-only">
+          A working example of the Carry page. Changes are not saved.
+        </figcaption>
       </figure>
 
-      <div className={base.journalSide}>
-        <p className={care.summary}>
-          See which knives you actually carry, day by day, and how many carries
-          each one has had since its last sharpening.
-        </p>
-        <ul className={base.journalPoints}>
-          {points.map(({ icon: Icon, title, body }) => (
+      <div className={styles.more}>
+        <CarryQuestionMock />
+        <ul className={styles.points}>
+          {points.map(({ title, body }) => (
             <li key={title}>
-              <span className={base.featureIcon} aria-hidden="true">
-                <Icon />
-              </span>
-              <div>
-                <strong>{title}</strong>
-                <p>{body}</p>
-              </div>
+              <strong>{title}</strong>
+              <p>{body}</p>
             </li>
           ))}
         </ul>
       </div>
-    </div>
+
+      <p className={styles.links}>
+        <Link href={featureHref("carry-log")}>
+          Take the Carry tour
+          <ArrowRight aria-hidden="true" />
+        </Link>
+        <Link href={carryDocsHref}>
+          Read the guide
+          <ArrowRight aria-hidden="true" />
+        </Link>
+      </p>
+    </section>
   )
 }

@@ -3,7 +3,12 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 import hero from "@/components/sections/homepage-hero.module.css"
-import { carryLanes, carryRunStyle } from "@/components/sections/carry-lanes"
+import {
+  carryKnives,
+  carryStripes,
+  carryToday,
+  exampleCarryLog,
+} from "@/components/sections/carry-example"
 import { featureHref, type Feature, type FeatureTone } from "@/lib/features"
 import { cn } from "@/lib/utils"
 
@@ -19,6 +24,14 @@ export const featureToneClass: Record<FeatureTone, string> = {
 }
 
 const tagClass = { new: hero.tagNew, updated: hero.tagUpdated } as const
+
+// The last 48 days of the example carry log, three rows of 16.
+const carrySquares = Array.from({ length: 48 }, (_, index) => {
+  const day = carryToday - 47 + index
+  return carryStripes(
+    carryKnives.filter(({ id }) => exampleCarryLog[id].has(day))
+  )
+})
 
 const barHeights = [30, 55, 40, 90, 35, 60, 25]
 
@@ -100,20 +113,10 @@ export function FeatureCard({ feature, onOpen, className }: FeatureCardProps) {
             ))}
           </span>
         )}
-        {visual === "lanes" && (
-          <span className={hero.lanes}>
-            {carryLanes.slice(0, 3).map((lane) => (
-              <span key={lane.knife}>
-                {lane.runs.map(([from, to]) => (
-                  <i
-                    key={from}
-                    style={{
-                      ...carryRunStyle(from, to),
-                      background: lane.color,
-                    }}
-                  />
-                ))}
-              </span>
+        {visual === "squares" && (
+          <span className={hero.squares}>
+            {carrySquares.map((background, index) => (
+              <i key={index} style={{ background }} />
             ))}
           </span>
         )}

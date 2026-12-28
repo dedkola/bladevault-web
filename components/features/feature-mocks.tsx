@@ -23,7 +23,7 @@ import {
   Wrench,
 } from "lucide-react"
 
-import { CarryLogMock } from "@/components/sections/carry-log-mock"
+import { CarryPageMock } from "@/components/sections/carry-page-mock"
 import { KnifePhoto } from "@/components/sections/knife-photo"
 
 import styles from "./feature-mocks.module.css"
@@ -647,7 +647,7 @@ const mocks: Record<string, () => ReactNode> = {
   chat: ChatMock,
   wishlist: WishlistMock,
   "price-drops": PriceDropsMock,
-  "carry-log": () => <CarryLogMock withButton />,
+  "carry-log": CarryPageMock,
   "ai-supervisor": SupervisorMock,
   inbox: InboxMock,
   maintenance: MaintenanceMock,

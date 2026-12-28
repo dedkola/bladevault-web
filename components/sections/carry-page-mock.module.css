@@ -1,0 +1,625 @@
+/* The app's Carry page. The window's own width decides the layout, so the
+   homepage, the feature page and the popup share it. */
+
+.page {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--hp-ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.page p,
+.page ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.page button {
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.page button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.page button:focus-visible,
+.title:focus-visible {
+  outline: 2px solid var(--hp-gold);
+  outline-offset: 2px;
+}
+
+.now,
+.pick,
+.history,
+.half {
+  min-width: 0;
+  padding: 16px 14px;
+}
+
+.pick,
+.look,
+.half {
+  border-top: 1px solid var(--hp-line-soft);
+}
+
+/* Photos blend into a well in the knife's color, light in both themes. */
+.page .photo {
+  border: 0;
+  background: color-mix(in srgb, var(--lane, #fff) 12%, #fff);
+}
+
+.photo img {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- the open day ---------- */
+
+.now {
+  display: flex;
+  flex-direction: column;
+}
+
+.dayHead,
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 34px;
+}
+
+.title,
+.heading {
+  flex: 1 1 auto;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-size: 18px;
+}
+
+.heading {
+  font-size: 16px;
+}
+
+.button,
+.iconButton {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  border: 1px solid var(--hp-line);
+  border-radius: 8px;
+  background: var(--hp-card);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.button {
+  padding: 5px 12px;
+}
+
+.iconButton {
+  width: 32px;
+}
+
+.button:hover,
+.iconButton:not(:disabled):hover {
+  border-color: var(--hp-gold);
+}
+
+.pocket {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-height: 200px;
+  padding-top: 6px !important;
+}
+
+.pocket li {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.pocket li + li {
+  border-top: 1px solid var(--hp-line-faint);
+}
+
+.pocket .photo {
+  height: 72px;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.heldText {
+  display: grid;
+  gap: 2px;
+}
+
+.heldText strong {
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.heldText span {
+  color: var(--hp-muted);
+}
+
+.remove {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--hp-muted);
+}
+
+.remove:hover {
+  color: var(--hp-ink);
+  background: var(--hp-secondary);
+}
+
+.none {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  align-content: center;
+  justify-items: center;
+  min-height: 200px;
+  text-align: center;
+}
+
+.none p {
+  font-size: 15px;
+  font-weight: 550;
+}
+
+/* ---------- knives to add ---------- */
+
+.pick {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.label {
+  color: var(--hp-muted);
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.label:not(:first-child) {
+  margin-top: 6px;
+}
+
+/* No well on the light tiles; dark ones keep a white one. */
+:global(:root:not(.dark)) .pick .photo {
+  background: transparent;
+}
+
+.pair,
+.shelf button,
+.legend button {
+  border: 1px solid var(--hp-line-soft);
+  background: var(--hp-card);
+}
+
+.pair:hover,
+.shelf button:hover,
+.legend button:hover {
+  border-color: var(--hp-line);
+}
+
+.pair[aria-pressed="true"],
+.shelf button[aria-pressed="true"],
+.legend button[aria-pressed="true"] {
+  border-color: var(--hp-gold);
+  background: color-mix(in srgb, var(--hp-gold) 16%, var(--hp-card));
+}
+
+.pair {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.pair .photo {
+  width: 50px;
+  height: 32px;
+  padding: 3px;
+}
+
+.pair strong {
+  flex: 1;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.pair > span:last-child {
+  color: var(--hp-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shelf button {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.shelf .photo {
+  height: 36px;
+  padding: 3px;
+}
+
+.shelf button > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--hp-line-soft);
+  border-radius: 9px;
+  color: var(--hp-muted);
+}
+
+.page .search svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- lanes ---------- */
+
+.range {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--hp-line-soft);
+  border-radius: 10px;
+  background: var(--hp-secondary);
+}
+
+.range button {
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--hp-muted);
+  font-size: 12px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.range button[aria-pressed="true"] {
+  color: #2e3417;
+  background: var(--hp-gold);
+}
+
+.columns {
+  display: grid;
+  margin-top: 8px;
+  padding-bottom: 6px;
+  color: var(--hp-muted);
+  font-size: 11.5px;
+  text-align: right;
+}
+
+.columns > span:not(.ticks) {
+  display: none;
+}
+
+.ticks,
+.months {
+  position: relative;
+  height: 17px;
+}
+
+.ticks > span,
+.months > span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* Dates of single weeks need the room; months always fit. */
+.ticks[data-short="true"] > span:nth-child(even) {
+  display: none;
+}
+
+.lanes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--hp-line-faint);
+}
+
+.laneKnife {
+  display: flex;
+  grid-row: 1 / 3;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+  font-weight: 620;
+  line-height: 1.25;
+}
+
+.laneKnife .photo {
+  width: 58px;
+  height: 34px;
+  padding: 4px;
+}
+
+.track {
+  position: relative;
+  grid-row: 3;
+  grid-column: 1 / -1;
+  height: 26px;
+  margin-top: 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--hp-line) 32%, var(--hp-card));
+}
+
+.track[data-short="true"] {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hp-line) 32%, var(--hp-card)) 0
+      calc(100% / 35 - 1px),
+    var(--hp-card) calc(100% / 35 - 1px) calc(100% / 35)
+  );
+}
+
+.track > i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 2px;
+  background: var(--lane);
+}
+
+.track[data-short="true"] > i {
+  border-radius: 5px;
+}
+
+:global(.dark) .track > i {
+  background: color-mix(in srgb, var(--lane) 78%, #fff);
+}
+
+.mark {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid var(--hp-line);
+  border-radius: 50%;
+  color: var(--hp-title);
+  background: var(--hp-card);
+  transform: translate(-50%, -50%);
+}
+
+.page .mark svg {
+  width: 10px;
+  height: 10px;
+}
+
+.carries,
+.since {
+  color: var(--hp-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.carries b {
+  color: var(--hp-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.carries small,
+.since small {
+  font-size: inherit;
+}
+
+/* ---------- squares ---------- */
+
+.calendar {
+  max-width: 560px;
+  margin-top: 8px;
+}
+
+.months {
+  color: var(--hp-muted);
+  font-size: 11.5px;
+}
+
+.squares {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+}
+
+.squares button {
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--hp-ink) 8%, transparent);
+}
+
+:global(.dark) .squares button {
+  filter: brightness(1.25);
+}
+
+.squares button[data-dim] {
+  opacity: 0.18;
+}
+
+.squares button[aria-pressed="true"] {
+  opacity: 1;
+  box-shadow:
+    0 0 0 1px var(--hp-card),
+    0 0 0 3px var(--hp-gold);
+}
+
+.page .squares button:focus-visible {
+  opacity: 1;
+  outline-offset: 4px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.legend button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+:global(.dark) .legend i {
+  filter: brightness(1.25);
+}
+
+.legend button > span {
+  color: var(--hp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 600px) {
+  .day {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 42%);
+  }
+
+  .pick {
+    border-top: 0;
+    border-left: 1px solid var(--hp-line-soft);
+  }
+
+  .ticks[data-short="true"] > span:nth-child(even) {
+    display: inline;
+  }
+
+  .columns,
+  .lanes li {
+    grid-template-columns: 168px minmax(0, 1fr) 46px 98px;
+    gap: 12px;
+  }
+
+  .columns > span:not(.ticks) {
+    display: inline;
+  }
+
+  .ticks {
+    grid-column: 2;
+  }
+
+  .laneKnife,
+  .track {
+    grid-row: auto;
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .carries small,
+  .since small {
+    display: none;
+  }
+}
+
+@container (min-width: 960px) {
+  .now,
+  .pick,
+  .history,
+  .half {
+    padding: 18px 20px;
+  }
+
+  .look {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 42%);
+  }
+
+  .half {
+    border-top: 0;
+    border-left: 1px solid var(--hp-line-soft);
+  }
+
+  .pocket li {
+    gap: 22px;
+  }
+
+  .pocket .photo {
+    height: 96px;
+  }
+}
+
+/* Two columns make the lanes narrow again: keep every other date. */
+@container (min-width: 960px) and (max-width: 1159px) {
+  .ticks[data-short="true"] > span:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page button {
+    transition: none;
+  }
+}

@@ -36,10 +36,6 @@
   --tone: var(--bladevault-local);
 }
 
-.toneCompare {
-  --tone: #3d5f94;
-}
-
 .toneImport {
   --tone: #8a6a12;
 }
@@ -74,10 +70,6 @@
 
 :global(.dark) .toneAchievements {
   --tone: var(--bladevault-gold);
-}
-
-:global(.dark) .toneCompare {
-  --tone: #9db8e8;
 }
 
 :global(.dark) .toneImport {
@@ -790,22 +782,20 @@
   background: var(--tone);
 }
 
-.lanes {
+.squares {
   display: grid;
-  gap: 5px;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
 }
 
-.lanes > span {
-  position: relative;
-  height: 8px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--hp-line) 32%, var(--hp-card));
+.squares i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--hp-ink) 8%, transparent);
 }
 
-.lanes i {
-  position: absolute;
-  inset-block: 0;
-  border-radius: 4px;
+:global(.dark) .squares i {
+  filter: brightness(1.25);
 }
 
 .stats {

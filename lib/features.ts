@@ -12,7 +12,7 @@ import {
 
 import { releaseAnchor } from "@/lib/navigation"
 
-// The features on the homepage rail: Chat, the Carry log, and the six that run
+// The features on the homepage rail: Chat, Carry, and the six that run
 // in the background. Each one opens a tour popup on the homepage and has its own page
 // at /features/<slug>. Copy stays within what the release notes and docs say
 // the app does.
@@ -49,7 +49,7 @@ export type Feature = {
   detail: string
   cta: string
   stats?: [label: string, value: string][]
-  visual?: "spark" | "bars" | "lanes"
+  visual?: "spark" | "bars" | "squares"
   /** Short line above the tour title. */
   kicker?: string
   /** One-line promise at the top of the tour. */
@@ -66,6 +66,9 @@ export type Feature = {
   details: FeatureDetail[]
   docsHref?: string
 }
+
+/** The carry guide, linked from the tour, the homepage and the FAQ. */
+export const carryDocsHref = "/docs/guides/carry"
 
 export const features: readonly Feature[] = [
   {
@@ -205,48 +208,49 @@ export const features: readonly Feature[] = [
     docsHref: "/docs/guides/price-drops",
   },
   {
+    // The slug keeps its 2.8 name so existing links and search results work.
     slug: "carry-log",
     tone: "carry",
     icon: Footprints,
-    tag: "New in 2.8",
+    tag: "New in 2.9",
     status: "new",
-    title: "Carry log",
+    title: "Carry",
     detail:
-      "One tap logs the knife in your pocket. Insights gives each one its own lane, with its care on the same line.",
+      "A page for the knives in your pocket. Log several a day, open any past day, and see six months at a glance.",
     cta: "See what you carry",
-    visual: "lanes",
-    kicker: "One tap a day",
+    visual: "squares",
+    kicker: "Every knife, every day",
     promise: "Know which knives you actually carry.",
     metaTitle: "Knife carry log and EDC tracker",
     intro:
-      "BladeVault knows what you own. The carry log shows what you use: one tap records the knife in your pocket, and Insights draws every carried knife on its own lane, with its sharpening, lubrication and cleaning on the same line. Carries stay in your vault and its backups.",
+      "BladeVault knows what you own. Carry shows what you use: a page with the knives in your pocket today, every day before it, and a lane for each knife with its sharpening, lubrication and cleaning on the same line. Carries stay in your vault and its backups.",
     since: "v2.8.0",
-    windowPath: "Insights / Carry log",
+    windowPath: "Carry",
     steps: [
       {
-        title: "Tap Carry today",
-        body: "The button is on every knife you own and on Knife of the day in Studio. Tap it again to undo.",
+        title: "Pick today's knives",
+        body: "Select as many as you carry, or a pair you often carry together. The daily question in the Inbox works the same way.",
+      },
+      {
+        title: "Open any day",
+        body: "Use the arrows or select a square to add or remove knives on a past day. Same as yesterday fills an empty one.",
       },
       {
         title: "Read the lanes",
-        body: "Each carried knife gets a lane on Insights. A bar covers every run of days, in the knife's own color.",
+        body: "Each knife gets a lane over 5 weeks, 6 months or a year. Care sits on the lane, with the carries since sharpening beside it.",
       },
       {
-        title: "See care between carries",
-        body: "Sharpening, lubrication, cleaning and repairs sit on the lane. Since sharpening counts the carries after the last one.",
-      },
-      {
-        title: "Fix a day",
-        body: "Click a day or drag across several to add or remove them. Undo takes back the last change.",
+        title: "Look back six months",
+        body: "Every day is a square in the colors of its knives. Select a knife to see only the days you carried it.",
       },
     ],
     details: [
-      { value: "1 tap", label: "To log today" },
-      { value: "5 weeks", label: "Or a 6-month view" },
+      { value: "Several", label: "Knives logged per day" },
       { value: "Any day", label: "Add past carries later" },
+      { value: "1 year", label: "Longest history view" },
       { value: "Backed up", label: "Included with your vault" },
     ],
-    docsHref: "/docs/guides/insights#log-what-you-carry",
+    docsHref: carryDocsHref,
   },
   {
     slug: "ai-supervisor",

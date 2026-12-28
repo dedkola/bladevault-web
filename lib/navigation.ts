@@ -8,6 +8,7 @@ export const siteNavigation: readonly SiteNavigationLink[] = [
   { href: "/#ai", label: "AI chat", sectionId: "ai" },
   { href: "/#wishlist", label: "Wishlist", sectionId: "wishlist" },
   { href: "/#import", label: "Import", sectionId: "import" },
+  { href: "/#carry", label: "Carry", sectionId: "carry" },
   { href: "/#collection", label: "Collection", sectionId: "collection" },
   { href: "/#everywhere", label: "Everywhere", sectionId: "everywhere" },
   { href: "/#features", label: "Features", sectionId: "features" },

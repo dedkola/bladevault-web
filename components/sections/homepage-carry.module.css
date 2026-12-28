@@ -1,0 +1,190 @@
+/* The homepage Carry section around the Carry page mock. */
+
+.window {
+  margin: 0;
+  scroll-margin-top: 88px;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.question,
+.points {
+  border: 1px solid var(--hp-line-soft);
+  border-radius: 16px;
+  background: var(--hp-card);
+  box-shadow: var(--hp-shadow);
+}
+
+/* ---------- daily question ---------- */
+
+.question {
+  min-width: 0;
+  padding: 18px;
+}
+
+.question h3 {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.question button {
+  cursor: pointer;
+}
+
+.question button:focus-visible {
+  outline: 2px solid var(--hp-gold);
+  outline-offset: 2px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.choices button {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--hp-line-soft);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.choices button:hover {
+  border-color: var(--hp-line);
+}
+
+.choices button[aria-pressed="true"] {
+  border-color: var(--hp-gold);
+  background: color-mix(in srgb, var(--hp-gold) 16%, var(--hp-card));
+}
+
+.choices .photo {
+  height: 40px;
+  padding: 4px;
+  border: 0;
+}
+
+:global(:root:not(.dark)) .choices .photo {
+  background: transparent;
+}
+
+.choices .photo img {
+  mix-blend-mode: multiply;
+}
+
+.choices button > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.answer p {
+  margin: 0;
+  color: var(--hp-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.answer button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  color: #fbfaf7;
+  background: var(--hp-olive);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+:global(.dark) .answer button {
+  color: var(--hp-olive);
+  background: var(--hp-gold);
+}
+
+/* ---------- points + links ---------- */
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  align-content: center;
+  margin: 0;
+  padding: 6px 20px;
+  list-style: none;
+}
+
+.points li {
+  padding: 14px 0;
+}
+
+.points strong {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.points p {
+  margin: 4px 0 0;
+  color: var(--hp-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 20px 0 0;
+}
+
+.links a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--hp-title);
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1000px) {
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
