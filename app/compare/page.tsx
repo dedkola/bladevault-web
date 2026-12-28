@@ -4,13 +4,12 @@ import { CompetitionPage } from "@/components/competition/competition-page"
 
 export const dynamic = "force-static"
 
-const pageTitle = "BladeVault vs. the alternatives"
+const pageTitle = "Knife collection app vs. spreadsheet"
 const pageDescription =
-  "An honest comparison of BladeVault with spreadsheets, generic inventory apps, and DIY databases for managing a knife collection."
+  "Should you track your knife collection in a spreadsheet, an inventory app, a DIY database, or BladeVault? See what each does well and which one fits you."
 
 export const metadata: Metadata = {
-  // Already names BladeVault, so skip the " | BladeVault" template.
-  title: { absolute: pageTitle },
+  title: pageTitle,
   description: pageDescription,
   alternates: {
     canonical: "/compare",

@@ -133,17 +133,17 @@ export function CompetitionPage() {
           <p className="vault-label">
             A fair comparison · {siteConfig.releaseVersion}
           </p>
-          <h1 className="mt-5 max-w-[11ch] text-[clamp(3.5rem,6.8vw,7.4rem)] leading-[0.88] font-semibold tracking-[-0.075em] text-balance text-foreground">
-            There is no crowded lane.{" "}
+          <h1 className="mt-5 max-w-[11ch] text-[clamp(min(3.5rem,15vw),6.8vw,7.4rem)] leading-[0.88] font-semibold tracking-[-0.075em] text-balance text-foreground">
+            Knife collection app{" "}
             <span className="text-[var(--bladevault-title)]">
-              That is the point.
+              or spreadsheet?
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-            BladeVault is not trying to beat a dozen knife apps at their own
-            game. It is a focused answer to a quieter problem: your collection
-            deserves better than a pile of tabs, a heroic spreadsheet, or a
-            generic inventory form.
+            A spreadsheet works well for a small collection. BladeVault is a
+            free app for Mac, Windows and Linux that also keeps photos, prices,
+            maintenance and side-by-side comparisons with each knife. Here is
+            how both compare with inventory apps and DIY databases.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
