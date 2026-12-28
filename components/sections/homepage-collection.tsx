@@ -14,7 +14,7 @@ export function HomepageCollection() {
       <div className={base.sectionHead}>
         <p className={base.sectionKicker}>
           <span className={base.sectionNum} aria-hidden="true">
-            05
+            04
           </span>
           Notes, care + history
         </p>

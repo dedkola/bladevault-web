@@ -15,7 +15,7 @@ export function HomepageEverywhere() {
       <div className={base.sectionHead}>
         <p className={base.sectionKicker}>
           <span className={base.sectionNum} aria-hidden="true">
-            06
+            05
           </span>
           Every screen, backed up
         </p>

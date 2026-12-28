@@ -34,7 +34,7 @@ export function HomepageCarry() {
       <div className={base.sectionHead}>
         <p className={base.sectionKicker}>
           <span className={base.sectionNum} aria-hidden="true">
-            04
+            03
           </span>
           Carry
           <span className={base.newBadge}>New in 2.9</span>

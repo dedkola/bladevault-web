@@ -24,7 +24,11 @@ export function FeatureRail() {
   const returnFocus = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
-    const sync = () => setSlug(slugFromHash(window.location.hash))
+    const sync = () => {
+      // Opened by a link, not a card: don't send focus back to an old card.
+      returnFocus.current = null
+      setSlug(slugFromHash(window.location.hash))
+    }
     sync()
     window.addEventListener("hashchange", sync)
     return () => window.removeEventListener("hashchange", sync)
