@@ -128,13 +128,12 @@ See [CLOUDFLARE_MIGRATION.md](CLOUDFLARE_MIGRATION.md) for the Cloudflare setup 
 
 Configuration is optional. To override the defaults locally, set the variables in `.env.local` (created next to `package.json`) before starting the development server or building the site.
 
-| Setting                                                    | Resolution order                          | Default                                                                        |
-| ---------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------ |
-| Site URL for canonical links, social metadata, and sitemap | `NEXT_PUBLIC_SITE_URL`, then `SITE_URL`   | `https://bladevault.pro` in production; `http://localhost:3000` in development |
-| Base URL for hosted video assets                           | `NEXT_PUBLIC_VIDEO_URL`, then `VIDEO_URL` | `https://video.bladevault.pro`                                                 |
-| Cloudflare image transformations in production builds      | `NEXT_PUBLIC_CF_IMAGE_TRANSFORMS`         | On; set to `off` to serve original image files                                 |
+| Setting                                                    | Resolution order                        | Default                                                                        |
+| ---------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
+| Site URL for canonical links, social metadata, and sitemap | `NEXT_PUBLIC_SITE_URL`, then `SITE_URL` | `https://bladevault.pro` in production; `http://localhost:3000` in development |
+| Cloudflare image transformations in production builds      | `NEXT_PUBLIC_CF_IMAGE_TRANSFORMS`       | On; set to `off` to serve original image files                                 |
 
-The first defined variable in each row is used. Invalid URLs fall back to the corresponding default. Video files are hosted separately from this repository.
+The first defined variable in each row is used. Invalid URLs fall back to the corresponding default.
 
 Build scripts also read `GITHUB_TOKEN` (docs fetch and release sync), `DOCS_REF` (docs revision), and `RELEASES_REPO` (release sync source, default `dedkola/bladevault`).
 

@@ -2,7 +2,6 @@ import { latestRelease } from "@/lib/releases"
 
 const LOCAL_SITE_URL = "http://localhost:3000"
 const DEFAULT_PRODUCTION_SITE_URL = "https://bladevault.pro"
-const DEFAULT_VIDEO_URL = "https://video.bladevault.pro"
 
 function normalizeSiteUrl(value: string | undefined, fallback: string) {
   if (!value) {
@@ -31,46 +30,7 @@ function resolveSiteUrl() {
   )
 }
 
-function resolveVideoUrl() {
-  return normalizeSiteUrl(
-    process.env.NEXT_PUBLIC_VIDEO_URL ?? process.env.VIDEO_URL,
-    DEFAULT_VIDEO_URL
-  )
-}
-
 const siteUrl = resolveSiteUrl()
-const videoUrl = resolveVideoUrl()
-
-const videoEntries = [
-  {
-    title: "BladeVault Overview and Main Features",
-    description:
-      "Explore BladeVault Studio, Collection pulse, the Modern workspace, collection management, comparison, maintenance, and local-first storage.",
-    path: "/overview.mp4",
-    thumbnailPath: "/screenshots/studio.jpg",
-  },
-  {
-    title: "How to Add Your First Knife to BladeVault",
-    description:
-      "Start with your first entry and see how BladeVault handles the add flow for a growing collection.",
-    path: "/add%20new%20item.mp4",
-    thumbnailPath: "/screenshots/add.png",
-  },
-  {
-    title: "How to Install BladeVault on macOS",
-    description:
-      "Follow the macOS install process from download to first launch with the native desktop app.",
-    path: "/macos%20install.mp4",
-    thumbnailPath: "/screenshots/collection.png",
-  },
-  {
-    title: "How to Install BladeVault on Windows 11",
-    description:
-      "See the Windows 11 setup flow and get BladeVault running quickly on a desktop PC.",
-    path: "/windows%20install.mp4",
-    thumbnailPath: "/screenshots/detail.png",
-  },
-] as const
 
 export const siteConfig = {
   name: "BladeVault",
@@ -166,14 +126,8 @@ export const siteConfig = {
     "Native desktop apps for macOS, Windows, and Linux (AppImage and Debian)",
     "Self-hosted browser access on iPad and iPhone with Docker or Helm",
   ],
-  videoEntries,
-  videoUrl,
 }
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.url).toString()
-}
-
-export function absoluteVideoUrl(path: string) {
-  return new URL(path, siteConfig.videoUrl).toString()
 }
