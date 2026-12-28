@@ -4,6 +4,7 @@ import { HomepageAi } from "@/components/sections/homepage-ai"
 import { HomepageCarry } from "@/components/sections/homepage-carry"
 import { HomepageCollection } from "@/components/sections/homepage-collection"
 import { HomepageEverywhere } from "@/components/sections/homepage-everywhere"
+import { HomepageFeatureRail } from "@/components/sections/homepage-feature-rail"
 import { HomepageFeatures } from "@/components/sections/homepage-features"
 import { HomepageHero } from "@/components/sections/homepage-hero"
 import { HomepageImport } from "@/components/sections/homepage-import"
@@ -108,13 +109,14 @@ export default function Page() {
       >
         <div className={styles.homepage}>
           <HomepageHero />
-          <HomepageAi />
-          <HomepageWishlist />
           <HomepageImport />
+          <HomepageWishlist />
           <HomepageCarry />
           <HomepageCollection />
           <HomepageEverywhere />
           <HomepageFeatures />
+          <HomepageFeatureRail />
+          <HomepageAi />
           <div className={styles.installWrap}>
             <InstallCta />
           </div>

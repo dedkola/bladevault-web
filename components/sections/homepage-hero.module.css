@@ -593,7 +593,8 @@
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-bottom: clamp(3rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--hp-line-soft);
 }
 
 .railHead {

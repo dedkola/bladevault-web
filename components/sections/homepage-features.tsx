@@ -138,7 +138,7 @@ export function HomepageFeatures() {
       <div className={styles.sectionHead}>
         <p className={styles.sectionKicker}>
           <span className={styles.sectionNum} aria-hidden="true">
-            07
+            06
           </span>
           The rest of the vault
         </p>

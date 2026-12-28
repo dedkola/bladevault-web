@@ -116,7 +116,7 @@ export function HomepageAi() {
       <div className={base.sectionHead}>
         <p className={base.sectionKicker}>
           <span className={base.sectionNum} aria-hidden="true">
-            01
+            07
           </span>
           AI chat + MCP
           <span className={base.newBadge}>New in 2.6</span>
