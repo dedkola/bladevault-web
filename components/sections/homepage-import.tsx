@@ -2,46 +2,44 @@ import Image from "next/image"
 import Link from "next/link"
 
 import styles from "./homepage-v3.module.css"
+import { KnifeRecordMock } from "./knife-record-mock"
 
+// Real screens from public/screenshots/live/import, as <image>-light.webp and
+// <image>-dark.webp. All three show the same knife as KnifeRecordMock.
 const steps = [
   {
     number: "01",
     title: "Paste the product link",
     body: "Add knife is a single link field. Paste a shop or maker page, or switch to batch scrape when you have a list.",
-    image: "/screenshots/live/add-empty-crop-3x.jpg",
-    alt: "BladeVault Add knife screen with a single product link field, plus Batch scrape, Import saved page, and Enter manually options",
-    width: 2390,
-    height: 1536,
+    image: "link",
+    alt: "BladeVault Add knife screen with a Vosteed Raccoon TiSlim link pasted, plus Batch scrape, Import saved page, and Enter manually options",
   },
   {
     number: "02",
     title: "BladeVault reads the page",
     body: "Title, brand, model number, designer, price, specifications, and images are pulled in while you wait. The source page is captured too.",
-    image: "/screenshots/live/add-result-crop-3x.jpg",
-    alt: "BladeVault after reading a Vosteed Raccoon TiSlim page, with identity fields filled and the scraped page preview open",
-    width: 2390,
-    height: 1536,
+    image: "scrape",
+    alt: "BladeVault after reading the Raccoon TiSlim page, with brand, model number, designer, and price filled in next to the scraped page preview",
   },
   {
     number: "03",
-    title: "Review, choose images, save",
-    body: "Every field stays editable. Keep the source-page preview, pick the cover, and save the knife to the vault.",
-    checks: [
-      "Every field editable",
-      "Whole image library selectable",
-      "Source preview saved",
-    ],
+    title: "Save it to your Collection",
+    body: "Check the fields, pick the photos, and press Save. The new knife goes first in your Collection, with a page of its own.",
+    image: "collection",
+    alt: "BladeVault Collection sorted by newest added, with the saved Raccoon TiSlim in first place",
   },
 ] as const
 
-const resultTags = [
-  "37 images",
-  "Brand",
-  "Model number",
-  "Designer",
+const themes = ["light", "dark"] as const
+
+const recordTags = [
+  "From one link",
+  "Photos",
+  "Identity",
+  "Dimensions",
+  "Steel + lock",
   "Price",
-  "Specs",
-  "Source preview",
+  "Source page",
 ]
 
 // Stores with dedicated parsing, and maker sites the importer names the brand
@@ -97,21 +95,13 @@ export function HomepageImport() {
               <i />
               <i />
             </span>
-            <span>BladeVault / Add knife</span>
+            <span>BladeVault / Collection</span>
             <span>Vosteed &middot; Raccoon TiSlim</span>
           </div>
-          <Image
-            src="/screenshots/live/add-result-3x.jpg"
-            alt="BladeVault after scraping a Vosteed Raccoon TiSlim page: brand, model number, designer, and price filled in next to the scraped page preview"
-            width={2880}
-            height={1800}
-            sizes="(min-width: 1180px) 980px, 94vw"
-            quality={90}
-            className={styles.scrapeResultImage}
-          />
+          <KnifeRecordMock />
         </div>
         <figcaption className={styles.scrapeTags}>
-          {resultTags.map((tag) => (
+          {recordTags.map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
         </figcaption>
@@ -125,26 +115,21 @@ export function HomepageImport() {
             </span>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
-            {"image" in step ? (
-              <div className={styles.scrapeThumb}>
+            <div className={styles.scrapeThumb}>
+              {themes.map((theme) => (
                 <Image
-                  src={step.image}
+                  key={theme}
+                  src={`/screenshots/live/import/${step.image}-${theme}.webp`}
                   alt={step.alt}
-                  width={step.width}
-                  height={step.height}
+                  width={1998}
+                  height={1248}
                   sizes="(min-width: 1180px) 33vw, (min-width: 700px) 50vw, 100vw"
                   quality={90}
+                  data-theme={theme}
                   className={styles.scrapeThumbImage}
                 />
-              </div>
-            ) : null}
-            {"checks" in step ? (
-              <ul className={styles.stepChecks}>
-                {step.checks.map((check) => (
-                  <li key={check}>{check}</li>
-                ))}
-              </ul>
-            ) : null}
+              ))}
+            </div>
           </article>
         ))}
       </div>

@@ -1,0 +1,161 @@
+/* The saved knife page in the Import section. */
+
+.record {
+  --accent: var(--hp-title);
+
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 2.2vw, 24px);
+  color: var(--hp-ink);
+  background: var(--hp-card);
+}
+
+.record small {
+  color: var(--hp-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.recordHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.recordHead strong {
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.count,
+.added {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--hp-gold) 55%, transparent);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.count svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent);
+}
+
+.added {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--hp-gold) 16%, var(--hp-card));
+}
+
+.recordBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.gallery {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.cover {
+  min-height: 200px;
+  padding: 5%;
+  border-radius: 12px;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.thumbs img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hp-line-soft);
+  border-radius: 8px;
+}
+
+.thumbs img:first-child {
+  border-color: var(--hp-gold);
+  box-shadow: 0 0 0 1px var(--hp-gold);
+}
+
+.details {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.group {
+  display: grid;
+  gap: 7px;
+}
+
+.group > small {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.group dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 0;
+}
+
+.group dl > div {
+  display: grid;
+  gap: 3px;
+  padding: 7px 0 9px;
+  border-top: 1px solid var(--hp-line-soft);
+}
+
+.group dt {
+  color: var(--hp-muted);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.group dd {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.group dd svg {
+  width: 11px;
+  height: 11px;
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .added {
+    margin-left: 0;
+  }
+
+  .recordBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
