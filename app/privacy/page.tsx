@@ -216,11 +216,9 @@ const sections = [
       <p>
         Since version 2.6.9, BladeVault does not include error reporting and
         sends no crash reports or usage statistics to us or to anyone else.
-        Earlier versions could send crash reports and anonymous import counts to{" "}
-        <a href="https://sentry.io" target="_blank" rel="noreferrer">
-          Sentry
-        </a>
-        , but only if you agreed. Updating removes that option.
+        Earlier versions could send crash reports and anonymous import counts to
+        an error reporting service, but only if you agreed. Updating removes
+        that option.
       </p>
     ),
   },
@@ -257,8 +255,6 @@ const sections = [
         Local data stays until you delete it. Google Drive and Dropbox backups
         stay in your Drive or Dropbox until you delete them, and Dropbox keeps
         earlier versions for as long as your Dropbox plan keeps version history.
-        Error reports that earlier versions sent with your consent are kept
-        according to Sentry’s retention settings, typically 90 days.
       </p>
     ),
   },
@@ -312,7 +308,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="BladeVault / Legal"
       title="Privacy Policy"
-      updated="December 6, 2026"
+      updated="December 28, 2026"
       intro={
         <p>
           This policy explains what data the BladeVault apps (desktop, Docker,
