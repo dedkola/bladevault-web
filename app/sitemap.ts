@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 import { getDocsNav } from "@/lib/docs"
 import { featureHref, featureSlugs } from "@/lib/features"
-import { absoluteUrl, absoluteVideoUrl, siteConfig } from "@/lib/site"
+import { absoluteUrl, siteConfig } from "@/lib/site"
 
 export const dynamic = "force-static"
 
@@ -17,12 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       images: siteConfig.screenshotPaths.map((path) => absoluteUrl(path)),
-      videos: siteConfig.videoEntries.map((video) => ({
-        title: video.title,
-        description: video.description,
-        thumbnail_loc: absoluteUrl(video.thumbnailPath),
-        content_loc: absoluteVideoUrl(video.path),
-      })),
     },
     {
       url: absoluteUrl("/whats-new"),
