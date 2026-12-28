@@ -48,6 +48,18 @@ export function SiteFooter() {
           <span className="text-muted-foreground/60">© {year}</span>
         </div>
       </div>
+      {/* Directory badges. SaaSCity checks the homepage HTML for this exact markup. */}
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://saascity.io" target="_blank" rel="noopener">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://saascity.io/badges/featured-dark.svg"
+            alt="Featured on SaaSCity"
+            width="150"
+            height="54"
+          />
+        </a>
+      </div>
     </footer>
   )
 }
