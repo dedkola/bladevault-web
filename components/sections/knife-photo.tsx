@@ -9,6 +9,7 @@ import styles from "./knife-photo.module.css"
 const knifePhotos = {
   kroc: ["kroc-329", 640, 155],
   raccoon: ["raccoon-tislim", 640, 149],
+  raccoonA4501: ["raccoon-tislim-a4501", 1280, 231],
   nativeChief: ["native-chief-lw", 496, 640],
   military: ["military-2", 451, 640],
   paraMilitary: ["para-military-2-lw", 505, 640],
