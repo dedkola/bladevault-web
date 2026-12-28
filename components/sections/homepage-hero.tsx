@@ -1,7 +1,5 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 
-import { FeatureRail } from "@/components/features/feature-rail"
 import { releaseAnchor } from "@/lib/navigation"
 import { featuredRelease, shortVersion } from "@/lib/releases"
 import { siteConfig } from "@/lib/site"
@@ -32,93 +30,70 @@ const shotSizes = {
 
 export function HomepageHero() {
   return (
-    <>
-      <section id="overview" className={hero.hero}>
-        <div className={hero.head}>
-          <div>
-            <p className={styles.eyebrow}>
-              <span className={styles.eyebrowDot} aria-hidden="true" />
-              Local-first knife collection &middot; {siteConfig.releaseVersion}
-            </p>
-            <ul
-              className={hero.ticker}
-              aria-label={`New in BladeVault ${featuredRelease ? shortVersion(featuredRelease.version) : ""}`}
-            >
-              {newsLinks.map((label) => (
-                <li key={label}>
-                  <Link href={featuredHref} className={hero.tickerLink}>
-                    <span className={styles.newBadge}>New</span>
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <h1 className={cn(styles.heroTitle, hero.title)}>
-              Your knife collection, <em>watched over.</em>
-              <span className={hero.titleAsk}>Now just ask it.</span>
-            </h1>
-          </div>
-
-          <div>
-            {/* The first sentence names the product on its own, so search
-                engines and AI answers can quote it as is. */}
-            <p className={cn(styles.heroSub, hero.sub)}>
-              {siteConfig.summary} Paste a link and it fills in the record, then
-              keeps watching prices, care, and backups. In Chat, ask anything
-              about your knives and get answers from your own records.
-            </p>
-            <HeroDownload />
-            <div
-              className={cn(styles.heroTrust, hero.trust)}
-              aria-label="Product principles"
-            >
-              <span>Free</span>
-              <span>MIT licensed</span>
-              <span>No account</span>
-              <span>Local SQLite</span>
-              <span>Your AI, your keys</span>
-            </div>
-          </div>
-        </div>
-
-        <div className={hero.stage}>
-          <HeroChips />
-
-          <div className={hero.bento} aria-label="BladeVault screens">
-            {heroShots.map((shot, i) => (
-              <HeroShotFrame
-                key={shot.id}
-                shot={shot}
-                eager={i === 0}
-                sizes={i === 0 ? shotSizes.big : shotSizes.small}
-                className={hero.bentoTile}
-                style={{ animationDelay: `${120 + i * 90}ms` }}
-              />
+    <section id="overview" className={hero.hero}>
+      <div className={hero.head}>
+        <div>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} aria-hidden="true" />
+            Local-first knife collection &middot; {siteConfig.releaseVersion}
+          </p>
+          <ul
+            className={hero.ticker}
+            aria-label={`New in BladeVault ${featuredRelease ? shortVersion(featuredRelease.version) : ""}`}
+          >
+            {newsLinks.map((label) => (
+              <li key={label}>
+                <Link href={featuredHref} className={hero.tickerLink}>
+                  <span className={styles.newBadge}>New</span>
+                  {label}
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={hero.rail} aria-labelledby="hero-rail-title">
-        <div className={hero.railHead}>
-          <div>
-            <p className={styles.eyebrow}>
-              <span className={styles.eyebrowDot} aria-hidden="true" />
-              What it does for you
-            </p>
-            <h2 id="hero-rail-title">
-              Ask it anything. It keeps watching the rest.
-            </h2>
-          </div>
-          <Link href={featuredHref} className={hero.railMore}>
-            What&apos;s new
-            {featuredRelease && ` in ${shortVersion(featuredRelease.version)}`}
-            <ArrowRight aria-hidden="true" />
-          </Link>
+          </ul>
+          <h1 className={cn(styles.heroTitle, hero.title)}>
+            Your knife collection, <em>watched over.</em>
+            <span className={hero.titleAsk}>Now just ask it.</span>
+          </h1>
         </div>
 
-        <FeatureRail />
-      </section>
-    </>
+        <div>
+          {/* The first sentence names the product on its own, so search
+                engines and AI answers can quote it as is. */}
+          <p className={cn(styles.heroSub, hero.sub)}>
+            {siteConfig.summary} Paste a link and it fills in the record, then
+            keeps watching prices, care, and backups. In Chat, ask anything
+            about your knives and get answers from your own records.
+          </p>
+          <HeroDownload />
+          <div
+            className={cn(styles.heroTrust, hero.trust)}
+            aria-label="Product principles"
+          >
+            <span>Free</span>
+            <span>MIT licensed</span>
+            <span>No account</span>
+            <span>Local SQLite</span>
+            <span>Your AI, your keys</span>
+          </div>
+        </div>
+      </div>
+
+      <div className={hero.stage}>
+        <HeroChips />
+
+        <div className={hero.bento} aria-label="BladeVault screens">
+          {heroShots.map((shot, i) => (
+            <HeroShotFrame
+              key={shot.id}
+              shot={shot}
+              eager={i === 0}
+              sizes={i === 0 ? shotSizes.big : shotSizes.small}
+              className={hero.bentoTile}
+              style={{ animationDelay: `${120 + i * 90}ms` }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
