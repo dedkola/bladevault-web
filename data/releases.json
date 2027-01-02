@@ -1,5 +1,16 @@
 [
   {
+    "version": "v2.9.2",
+    "date": "2027-01-02",
+    "changes": [
+      "Log sharpening, cleaning and other care for one or several knives right on the Maintenance page, and mark what is due as done with one tap.",
+      "Price Drops now opens with the five best prices, what changed in the last 24 hours or 7 days, and one line that says whether price checks are running.",
+      "Price Drops: AI log is now always the last tab when the AI supervisor has something to show.",
+      "Knife photos on Maintenance, Carry and Price Drops now show the whole blade, and the knife fills the picture even when the photo also shows its sheath.",
+      "Restoring a backup no longer leaves a full copy of your old collection on disk, and copies left by earlier versions are deleted the next time BladeVault starts."
+    ]
+  },
+  {
     "version": "v2.9.1",
     "date": "2026-12-31",
     "changes": [
